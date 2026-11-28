@@ -1,3 +1,25 @@
 # notes
 
 Personal study notes, derivations, and references.
+## 2026-11-21
+- Did: env setup (venv, MuJoCo, PyTorch CPU, SB3, WSL2), repo pushed to GitHub. NumPy basics + numpy-100 #1–20, #22, 24, 25, 37, 44, 45, 47, 52. 3Blue1Brown NN Ch 1–4.
+- Broke: np.random.random needs a tuple shape; argmax without () returns the function; v = arr[mask] is a copy, so edits didn't hit arr; impossible mask condition (arr<3)&(arr>8).
+- Learned: normalize = (x-mean)/std vs unit-vector normalize; @ vs *; boolean masks write in place via arr[mask] *= -1; arctan2 for angles; broadcasting with [:,None]/[None,:] builds all-pairs grids (Cauchy matrix, pairwise distances) — no loops. NN = layered matmuls + nonlinearity; learning = gradient descent on cost; backprop = chain rule backwards through layers. PyTorch = NumPy + autograd + GPU.
+- Project direction: feeding arm in MuJoCo — RL policy reaching a moving mouth target with a "don't spill" (ball-in-spoon/level spoon) task vs IK+PD baseline; stretch = scoop spheres from bowl; real arm + MediaPipe head tracking after Jan.
+- Next: Karpathy micrograd session 1 (~2h, code along), then PyTorch Learn the Basics → train_mlp.py.
+
+## 2026-11-22 → 11-27
+- Did: Karpathy micrograd in full (micrograd.ipynb) — Value class + autograd, Neuron/Layer/MLP, training loop.
+- Broke: forgot to zero grads between steps → gradients accumulated, updates went wrong.
+- Learned: backward() uses += on .grad because a variable used twice (f = a + a) must sum both contributions — which is exactly why grads must be reset before each backward pass.
+
+## 2026-11-27/28 — Week 1 gate DONE
+- Did: PyTorch basics (toTorch.ipynb) → 01_numpy_pytorch/train_mlp.py. Noisy sin(x), 1000 pts, shuffled 80/20 train/val split, MLP 1→64→64→1 (Tanh), MSE + Adam lr 1e-3, 2000 full-batch epochs. Final: train 0.0093, val 0.0099. Plots in 01_numpy_pytorch/figs/.
+- Broke: (1) shape (N,1) − (N,) silently broadcasts to (N,N) → keep x and y both (N,1). (2) validated with training preds vs y_val (wrong set + shape mismatch) → must run model(x_val). (3) val block was outside the loop. (4) hist += tuple flattens; use hist.append(tuple). (5) tried y.randperm — randperm is torch.randperm(n), returns indices; use one idx for both x and y.
+- Learned:
+  - Tensors: torch.rand is [0,1) → scale and shift for other ranges; unsqueeze(1) / reshape(-1,1) to make (N,1).
+  - nn.Module: __init__ creates the layers (the weights), forward is the recipe; model(x) calls forward. nn.Linear(in, out) = one layer of `out` neurons; layer sizes must chain. 4353 params total. No activation on the last layer for regression (tanh would cap output at ±1).
+  - Loop: zero_grad → backward (chain rule fills .grad = ∂loss/∂param for every weight) → step (optimizer moves weights). Epoch = one full pass over the training data.
+  - Validation: eval() + no_grad (just measuring, so no gradient bookkeeping). Val ≈ train AND both low = generalizes. Train low/val high = overfitting. Both high = underfitting.
+  - Noise floor: a perfect model's error is just the noise, so MSE ≈ mean(noise²) = 0.1² = 0.01. Verified: true sin on val ≈ 0.01. Can't beat the noise.
+- Next (Week 2): rotation matrices + homogeneous transforms → transforms.py; 2-link arm FK/Jacobian/IK → two_link_arm.py; PID + MuJoCo PD controller, Kp/Kd sweep (gate). C++/Eigen port moved to January.
