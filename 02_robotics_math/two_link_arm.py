@@ -53,6 +53,21 @@ def plot_workspace(L1, L2, n=100):
 
 
 
+def jacobian(theta1, theta2, L1, L2):
+    s1 = np.sin(theta1)
+    c1 = np.cos(theta1)
+    s12 =np.sin(theta1 + theta2)
+    c12 = np.cos(theta1 + theta2)
+
+    jac = np.array([
+        [(-L1*s1 - L2*s12), (-L2*s12)],
+        [(L1*c1 + L2*c12), (L2*c12)]
+    ])
+
+    return jac
+
+
+
 
 if __name__ == "__main__":
     print(np.round(fk_geometric(0, 0, 1, 1), 3))
@@ -68,3 +83,18 @@ if __name__ == "__main__":
     plot_arm(np.deg2rad(30), np.deg2rad(60), 1, 0.7)
 
     plot_workspace(1, 0.7)
+
+    # 1. straight arm → det should be 0
+    print(np.round(np.linalg.det(jacobian(0, 0, 1, 0.7)), 6))
+
+    # 2. det matches the formula L1·L2·sin θ2 on random angles
+    for _ in range(5):
+        t1, t2 = np.random.uniform(-np.pi, np.pi, 2)
+        print(np.isclose(np.linalg.det(jacobian(t1, t2, 1, 0.7)), 1 * 0.7 * np.sin(t2)))
+
+    # 3. J really predicts motion: tiny joint nudge vs actual FK change
+    t1, t2 = 0.3, 0.8
+    dq = np.array([1e-6, 2e-6])
+    before = np.array(fk_geometric(t1, t2, 1, 0.7))
+    after  = np.array(fk_geometric(t1 + dq[0], t2 + dq[1], 1, 0.7))
+    print(np.allclose(after - before, jacobian(t1, t2, 1, 0.7) @ dq, atol=1e-10))
