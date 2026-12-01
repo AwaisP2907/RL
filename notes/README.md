@@ -23,3 +23,9 @@ Personal study notes, derivations, and references.
   - Validation: eval() + no_grad (just measuring, so no gradient bookkeeping). Val ≈ train AND both low = generalizes. Train low/val high = overfitting. Both high = underfitting.
   - Noise floor: a perfect model's error is just the noise, so MSE ≈ mean(noise²) = 0.1² = 0.01. Verified: true sin on val ≈ 0.01. Can't beat the noise.
 - Next (Week 2): rotation matrices + homogeneous transforms → transforms.py; 2-link arm FK/Jacobian/IK → two_link_arm.py; PID + MuJoCo PD controller, Kp/Kd sweep (gate). C++/Eigen port moved to January.
+
+## 2026-11-28/29 — Week 2: rotations + homogeneous transforms
+- Did: 02_robotics_math/transforms.py — rot_x/rot_y/rot_z, make_T(R, p), transform_point(T, point), invert_T(T) via [[Rᵀ, −Rᵀp],[0,1]]. Checks: rot_z(90)@rot_x(90) ≠ rot_x(90)@rot_z(90); point [1,0,0] in B → [1,3,0]; chained T_02 = T_01 @ T_12 → tip [1,4,0]; T @ invert_T(T) = I; invert_T(T_02) maps tip back to [0,0,0].
+- Broke: missing ) in np.cos(theta, ...); np.array(row, row, row) needs one outer list; typed Python into PowerShell (run the file instead); `>>>` prompt didn't know np; T @ np.append(p,1)[:3] — [:3] binds before @, needs parentheses; rot_x first written as rot_z(−θ).
+- Learned: a frame = a body's own axes. Columns of R_ab = B's x/y/z axes (arrows) written in A — 3 arrows × 3 numbers, orthonormal + right-handed (RᵀR = I, det = +1). R @ [a,b,c] = a·col0 + b·col1 + c·col2. R_ba = R_abᵀ. Composition: second rotation is about the already-moved axes, so order matters. T = pose of B in A (R = facing, p = origin); appending a 1 lets one matmul rotate + shift. Chaining Ts = FK. Sanity-check rotation signs with θ=0 and θ=90°.
+- Next: two_link_arm.py — planar FK (geometric vs chained T, must match), plot arm + workspace; then Jacobian + IK. Watch Sodemann rotation matrices / 3B1B LA Ch 3–4 for 3D intuition.
