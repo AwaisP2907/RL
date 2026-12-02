@@ -66,6 +66,17 @@ def jacobian(theta1, theta2, L1, L2):
 
     return jac
 
+def ik_closed_form(x, y, L1, L2, elbow_up = True):
+    c2  = (x**2 +y**2 - L1**2 - L2**2)/(2*L1*L2)
+    if abs(c2) > 1:
+        raise ValueError(f"target ({x}, {y}) out of reach")
+    theta2 = np.arccos(c2)
+
+    if elbow_up:
+        theta2 *=-1
+    theta1 = np.arctan2(y,x) - np.arctan2(L2*np.sin(theta2), L1+ L2*np.cos(theta2))
+
+    return theta1, theta2
 
 
 
@@ -98,3 +109,10 @@ if __name__ == "__main__":
     before = np.array(fk_geometric(t1, t2, 1, 0.7))
     after  = np.array(fk_geometric(t1 + dq[0], t2 + dq[1], 1, 0.7))
     print(np.allclose(after - before, jacobian(t1, t2, 1, 0.7) @ dq, atol=1e-10))
+
+
+    target = np.array([1.2, 0.8])
+    for up in [True, False]:
+        t1, t2 = ik_closed_form(*target, 1.0, 0.7, elbow_up=up)
+        tip = fk_geometric(t1,t2, 1, 0.7)                 # call your fk_geometric with t1, t2
+        print(up, np.degrees([t1, t2]), tip, np.allclose(tip, target))
