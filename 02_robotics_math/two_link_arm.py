@@ -79,6 +79,22 @@ def ik_closed_form(x, y, L1, L2, elbow_up = True):
     return theta1, theta2
 
 
+def ik_numerical(x, y, L1, L2, theta0, tol = 1e-6, max_iter = 100, max_step = 0.2):
+    theta = np.array(theta0, dtype=float)
+    for i in range(max_iter):
+        e = np.array([x,y]) - np.array(fk_geometric(theta[0], theta[1], L1, L2))
+        if np.linalg.norm(e) < tol:
+            theta = np.arctan2(np.sin(theta), np.cos(theta))   # wrap to (-π, π]
+            return theta, i
+        
+        delta_theta = np.linalg.solve(jacobian(theta[0], theta[1], L1, L2), e)
+        if np.linalg.norm(delta_theta) > max_step:
+            delta_theta = delta_theta / np.linalg.norm(delta_theta) * max_step
+        theta += delta_theta
+        
+    raise ValueError(f"did not converge after {max_iter} iterations")
+
+
 
 if __name__ == "__main__":
     print(np.round(fk_geometric(0, 0, 1, 1), 3))
@@ -116,3 +132,12 @@ if __name__ == "__main__":
         t1, t2 = ik_closed_form(*target, 1.0, 0.7, elbow_up=up)
         tip = fk_geometric(t1,t2, 1, 0.7)                 # call your fk_geometric with t1, t2
         print(up, np.degrees([t1, t2]), tip, np.allclose(tip, target))
+
+
+    targets = [(1.2, 0.8), (0.5, 1.0), (-1.0, 0.6), (1.5, 0.2), (0.3, -0.9)]
+    for tx, ty in targets:
+        th_num, iters = ik_numerical(tx, ty, 1.0, 0.7, theta0=(0, 0.5))
+        th_cf = np.array(ik_closed_form(tx, ty, 1.0, 0.7, elbow_up=False))
+        tip = np.array(fk_geometric(th_num[0], th_num[1], 1.0, 0.7))
+        print((tx, ty), iters, np.degrees(th_num), np.degrees(th_cf),
+            np.allclose(th_num, th_cf), np.allclose(tip, [tx, ty]))

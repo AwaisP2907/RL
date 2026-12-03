@@ -35,3 +35,9 @@ Personal study notes, derivations, and references.
 - Broke: np.arcos typo; sign-flip `if np.sin(theta2) < 0` never fired (arccos ∈ [0, π] → sin ≥ 0) and `*= 1` did nothing; elbow_up used but not in the signature (NameError).
 - Learned: interior elbow angle = π − θ2 → cos θ2 = (x²+y²−L1²−L2²)/(2·L1·L2). |cos θ2| > 1 = outside the 0.3–1.7 ring → raise before arccos (else silent nan). θ1 = α − β: α = atan2(y, x) to the base→tip line; β = angle of the tip seen in link 1's frame = atan2(L2·sin θ2, L1 + L2·cos θ2). atan2 carries the sign, so the only real choice is which elbow (caller picks via default arg). Float noise (0.7999…) → compare with allclose.
 - Next: ik_numerical (θ += J⁻¹(target − FK(θ))), verify vs closed form on ~5 targets, note which elbow it lands on. Wed: MuJoCo pendulum.
+
+## 2026-12-02 — Week 2: numerical IK
+- Did: ik_numerical(x, y, L1, L2, theta0, tol, max_iter, max_step) — Newton iteration θ += J⁻¹·e via np.linalg.solve, step clipped to 0.2 rad, angles wrapped to (−π, π]. Verified vs ik_closed_form(elbow_up=False) from θ0=(0, 0.5) on 5 targets: all match angles + tip. Iters 6/11/26/5/17.
+- Broke: full Newton steps (no clip) → (0.5,1.0) and (−1.0,0.6) jumped to elbow-up, θ1 wrapped to 545.7°, (0.3,−0.9) never converged. Also: list − tuple TypeError (use np.array), fk_geometry name typo, mutating caller's theta0, checking error after the step.
+- Learned: J is only the local linear model of FK → big steps overshoot and can hop to the other solution basin. "Sign of θ0's θ2 picks the elbow" only holds when starting near the answer (fine in a controller that re-solves from the current pose each step). Singular start (θ2=0) → solve fails. Step clipping trades a few more iterations for reliability. Always cap iterations and raise on non-convergence.
+- Next: Wed plan — MuJoCo pendulum (MjModel/MjData, mj_step, qpos/qvel, plot). Thu PD. Gate Dec 5–6.
