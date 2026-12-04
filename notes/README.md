@@ -41,3 +41,8 @@ Personal study notes, derivations, and references.
 - Broke: full Newton steps (no clip) → (0.5,1.0) and (−1.0,0.6) jumped to elbow-up, θ1 wrapped to 545.7°, (0.3,−0.9) never converged. Also: list − tuple TypeError (use np.array), fk_geometry name typo, mutating caller's theta0, checking error after the step.
 - Learned: J is only the local linear model of FK → big steps overshoot and can hop to the other solution basin. "Sign of θ0's θ2 picks the elbow" only holds when starting near the answer (fine in a controller that re-solves from the current pose each step). Singular start (θ2=0) → solve fails. Step clipping trades a few more iterations for reliability. Always cap iterations and raise on non-convergence.
 - Next: Wed plan — MuJoCo pendulum (MjModel/MjData, mj_step, qpos/qvel, plot). Thu PD. Gate Dec 5–6.
+
+## 2026-12-02 (late) — Underactuated Ch 2 (simple pendulum) skim
+- Did: read Ch 2 + Drake notebook (MeshCat torque slider).
+- Learned: I·θ̈ + b·θ̇ + mgl·sin θ = u is a torque balance; mj_step integrates θ̈ = (u − bθ̇ − mgl sin θ)/I. Gravity torque max at horizontal (9.81 N·m for m=l=1), 0 at top/bottom. Fixed points: down = stable, up = unstable (needs feedback). With constant u=5 N·m: hold at 30.6° (stable) and 149.4° (unstable) — nudge test. Phase portrait (θ, θ̇) = state = RL observation: no damping → closed loop, damping → inward spiral, enough energy → spins over. Weak motor → pump energy over swings (swing-up = Pendulum-v1).
+- Next: MuJoCo pendulum (MjModel/MjData, mj_step, qpos/qvel, angle vs time, damped vs undamped). Then PD. Gate Dec 5–6.
