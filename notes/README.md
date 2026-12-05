@@ -46,3 +46,8 @@ Personal study notes, derivations, and references.
 - Did: read Ch 2 + Drake notebook (MeshCat torque slider).
 - Learned: I·θ̈ + b·θ̇ + mgl·sin θ = u is a torque balance; mj_step integrates θ̈ = (u − bθ̇ − mgl sin θ)/I. Gravity torque max at horizontal (9.81 N·m for m=l=1), 0 at top/bottom. Fixed points: down = stable, up = unstable (needs feedback). With constant u=5 N·m: hold at 30.6° (stable) and 149.4° (unstable) — nudge test. Phase portrait (θ, θ̇) = state = RL observation: no damping → closed loop, damping → inward spiral, enough energy → spins over. Weak motor → pump energy over swings (swing-up = Pendulum-v1).
 - Next: MuJoCo pendulum (MjModel/MjData, mj_step, qpos/qvel, angle vs time, damped vs undamped). Then PD. Gate Dec 5–6.
+## 2026-12-04
+- Did: 03_mujoco_control/pendulum.xml + pendulum_sim.py. simulate(damping) → (t, θ); undamped vs b=0.5 plot → figs/pendulum_damping.png.
+- Broke: stored degrees inside sim + rad2deg in plot → peaks at 3440. Fix: keep radians internally, convert only for display. int(5/0.002)=2499 → use round().
+- Learned: mj_step overwrites data.qpos/qvel in place; record into your own arrays. Model = fixed params, Data = changing state. Period ≈1.77 s vs 1.64 s small-angle (60° isn't small).
+- Next: PD controller (Thu item), then Kp/Kd sweep gate.

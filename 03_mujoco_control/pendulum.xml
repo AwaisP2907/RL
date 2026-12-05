@@ -1,0 +1,11 @@
+<mujoco model="pendulum">
+  <option timestep="0.002" gravity="0 0 -9.81"/>
+  <worldbody>
+    <body name="pole" pos="0 0 1">
+      <!-- hinge about y-axis; damping=0 for undamped run -->
+      <joint name="hinge" type="hinge" axis="0 1 0" damping="0"/>
+      <!-- 1 m rod hanging down, mass 1 kg -->
+      <geom type="capsule" fromto="0 0 0  0 0 -1" size="0.02" mass="1"/>
+    </body>
+  </worldbody>
+</mujoco>
