@@ -51,3 +51,8 @@ Personal study notes, derivations, and references.
 - Broke: stored degrees inside sim + rad2deg in plot → peaks at 3440. Fix: keep radians internally, convert only for display. int(5/0.002)=2499 → use round().
 - Learned: mj_step overwrites data.qpos/qvel in place; record into your own arrays. Model = fixed params, Data = changing state. Period ≈1.77 s vs 1.64 s small-angle (60° isn't small).
 - Next: PD controller (Thu item), then Kp/Kd sweep gate.
+## 2026-12-04 (cont.)
+- Did: 03_mujoco_control/pd_control.py — pd_torque() + simulate_pd() (sense → compute → qfrc_applied → mj_step). figs/pd_basic.png.
+- Broke: qrfc typo; kp/Kp name mismatch with test.
+- Learned: qpos[0] = joint index, i = time index. Pure PD has steady-state error under gravity: holds where Kp·e = mgl·sinθ (90°→76.3°, 45°→36.6°, matches hand calc). Fixes: higher Kp, gravity feedforward, or I term. kp=20/kd=2 overshoots ~10°.
+- Next: gate — Kp/Kd sweep grid → figs/.
