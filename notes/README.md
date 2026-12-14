@@ -56,3 +56,10 @@ Personal study notes, derivations, and references.
 - Broke: qrfc typo; kp/Kp name mismatch with test.
 - Learned: qpos[0] = joint index, i = time index. Pure PD has steady-state error under gravity: holds where Kp·e = mgl·sinθ (90°→76.3°, 45°→36.6°, matches hand calc). Fixes: higher Kp, gravity feedforward, or I term. kp=20/kd=2 overshoots ~10°.
 - Next: gate — Kp/Kd sweep grid → figs/.
+
+
+## 2026-12-14
+- Did: GATE — 03_mujoco_control/pd_sweep.py. overshoot(), settling_time(), 4×4 Kp×Kd sweep → figs/pd_sweep.png.
+- Broke: settling_time returned index not time (fixed: t[idx]); test block was inside the function after return.
+- Learned: final angle set only by Kp (sag: Kp=10→14.4°, Kp=100→1.9°); Kd only shapes the transient. ζ≥0.9 → ≤1% OS; ζ<0.5 rings. Best: Kp=100, Kd=10 (OS 0.5%, ts 0.24 s). Too much Kd = sluggish (ζ=2.7 → 2.6 s). Kd=0.5 runs unsettled at 5 s → metrics rough.
+- Next: RL theory (return, policy, value/advantage, PPO) → PPO on Pendulum-v1.
