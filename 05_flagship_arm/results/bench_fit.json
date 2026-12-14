@@ -1,0 +1,73 @@
+{
+ "friction": {
+  "files": [
+   "g4b_0.csv",
+   "g4b_1.csv",
+   "g4b_2.csv",
+   "g4b_3.csv",
+   "g4b_4.csv",
+   "g4c_0.csv",
+   "g4c_1.csv",
+   "g4c_2.csv",
+   "g5_final_0.csv",
+   "g5_final_1.csv",
+   "g5_final_2.csv",
+   "g5_final_3.csv",
+   "g5_final_4.csv",
+   "g5_final_5.csv",
+   "g5_final_6.csv"
+  ],
+  "samples": 923,
+  "coulomb_current_A": 0.5162375727066556,
+  "viscous_A_per_turn_s": 0.0,
+  "offset_A": -0.02737204295957146,
+  "raw_slope_A_per_turn_s": -0.024556328602711675,
+  "residual_rms_A": 0.1642518369427818,
+  "speeds_turn_s": [
+   0.6035409721446854,
+   5.100468683977169
+  ],
+  "friction_coulomb_joint_Nm": 0.05821080931425785,
+  "friction_viscous_joint_Nms_rad": 0.0
+ },
+ "inertia": {
+  "rotor_inertia_kgm2": 6.5000000000000004e-06,
+  "log_delay_s": 0.0005000000000000039,
+  "rms_deg": 0.08571195042228982,
+  "inertia_range_within_10pct_kgm2": [
+   6e-06,
+   1.0000000000000003e-05
+  ]
+ },
+ "first_guess": {
+  "rotor_inertia": 2.9e-05,
+  "friction_coulomb": 0.05,
+  "friction_viscous": 0.01
+ },
+ "fitted": {
+  "rotor_inertia": 6.5000000000000004e-06,
+  "friction_coulomb": 0.05821080931425785,
+  "friction_viscous": 0.0
+ },
+ "checks": {
+  "fit log: pos_gain 180": {
+   "log": "tune_pos_180.csv",
+   "window_s": 0.04,
+   "rms_deg_first_guess": 0.9682019900470932,
+   "rms_deg_fitted": 0.08571195042228982
+  },
+  "held-out log: pos_gain 20": {
+   "log": "tune_pos_20.csv",
+   "window_s": 0.6,
+   "rms_deg_first_guess": 0.32157411574879546,
+   "rms_deg_fitted": 0.24542069459926127
+  },
+  "held-out log: pos_gain 65": {
+   "log": "tune_pos_65.csv",
+   "window_s": 0.3,
+   "rms_deg_first_guess": 0.24711148626289028,
+   "rms_deg_fitted": 0.14990311251194285
+  }
+ },
+ "note": "Bench actuator #1 (shoulder), gearbox attached, no arm load, Nov 29 2026 logs."
+}

@@ -1,0 +1,329 @@
+# Feeding arm: every number the simulation uses, in one place.
+#
+# Each entry has:
+#   value   the number the model uses
+#   unit
+#   status  measured  = measured on the real hardware (the log or session is named)
+#           datasheet = the manufacturer's published figure
+#           design    = taken from the CAD or the firmware, not checked on the built arm
+#           estimate  = a reasoned guess; replace it when the real value is measured
+#   source  where it came from
+#
+# To put in a measured value: change `value`, set `status: measured`, say how in `source`,
+# then run  python -m armsim.build_model  to rebuild the model. Nothing else needs editing.
+#
+# Frame: x forward, y left, z up. z = 0 is the CAD datum (top of the base stack), which is
+# what the firmware and the IK call "the table". See base_stack_height below.
+
+geometry:
+  shoulder_height:
+    value: 0.1791
+    unit: m
+    status: design
+    source: "Shoulder axis above the CAD datum, read from the flange bore in full_arm_v19_assembly.step. Firmware and IK use 179 mm."
+  base_stack_height:
+    value: 0.065
+    unit: m
+    status: estimate
+    source: "Height of the CAD datum above the real table: servo base 44.5 mm + lazy susan + yaw hub. The Dec photo of the built arm scales to a shoulder height of about 245-265 mm above the desk, not 179, which supports this. MEASURE shoulder axis to table."
+  upper_arm_length:
+    value: 0.200
+    unit: m
+    status: design
+    source: "Shoulder axis to elbow axis, full_arm_v19_assembly.step (200.00 mm)."
+  forearm_length:
+    value: 0.180
+    unit: m
+    status: design
+    source: "Elbow axis to wrist axle, links.py / forearm_v6 (servo pocket centred so the spline is at 180 mm)."
+  wrist_to_tip:
+    value: 0.280
+    unit: m
+    status: estimate
+    source: "Wrist axle to fork tip. feeding_vision.py: about 280 mm from a photo, +-20 mm. The printed stub alone ends at 78 mm."
+  tool_lateral_offset:
+    value: 0.111
+    unit: m
+    status: estimate
+    source: "Sideways distance (along the joint axes) from the yaw axis to the fork's centreline. Forearm plate inner face is at 59.4 mm (CAD); the horn parts put the tool axis 51.5 mm off that face. Which face is not confirmed. The real IK in feeding_vision.py assumes 0. MEASURE."
+  j2_actuator_y0:
+    value: -0.0226
+    unit: m
+    status: design
+    source: "Where the shoulder actuator sits along its own axis: y of the motor's bottom face. The yaw axis passes through the actuator 22.6 mm above that face (tower_smooth_source.py, confirmed by part positions in the assembly)."
+  j3_actuator_y0:
+    value: -0.0066
+    unit: m
+    status: design
+    source: "Same for the elbow actuator, which sits 16 mm further out (assembly part positions)."
+  spring_arm_anchor_behind_axis:
+    value: 0.044
+    unit: m
+    status: design
+    source: "Spring post on the upper arm, behind the shoulder axis (upper_arm_v10, links.py)."
+  spring_tower_anchor_below_axis:
+    value: 0.128
+    unit: m
+    status: design
+    source: "Spring pin on the tower, below the shoulder axis (README_spring.txt)."
+  spring_plane_y:
+    value: 0.070
+    unit: m
+    status: design
+    source: "Sideways position of the spring (on top of the 11 mm post on the upper arm face). Only matters for drawing."
+
+limits:
+  # firmware soft limits (arm_controller/src/main.cpp), degrees
+  yaw:      {value: [-45, 45],  unit: deg, status: design, source: "Firmware YAW limits. The real yaw servo is dead and disabled; the sim assumes a working replacement."}
+  shoulder: {value: [5, 70],    unit: deg, status: design, source: "Firmware SH limits. 70 was chosen because holding current hits the 8 A limit near 75 deg."}
+  elbow:    {value: [-100, 10], unit: deg, status: design, source: "Firmware EL limits."}
+  wrist:    {value: [-60, 95],  unit: deg, status: design, source: "Firmware WR limits."}
+  tool:     {value: [-90, 90],  unit: deg, status: design, source: "Firmware TOOL limits. Rolls the fork; does not move the tip, so it is held at 0 in the reaching task."}
+  drive_speed:
+    value: 10.0
+    unit: deg/s
+    status: design
+    source: "Firmware default speed cap for shoulder and elbow (speedDeg). The V command can raise it to 60."
+  servo_speed:
+    value: 20.0
+    unit: deg/s
+    status: design
+    source: "Firmware slews the servos at 2 x speedDeg."
+  setpoint_rate:
+    value: 100.0
+    unit: Hz
+    status: design
+    source: "ESP32 streams setpoints every 10 ms (CTRL_PERIOD_MS)."
+  feedback_rate:
+    value: 20.0
+    unit: Hz
+    status: design
+    source: "ESP32 polls the drives every 50 ms (FB_PERIOD_MS). Used as the rate at which either controller sees the arm and sends a new command."
+
+actuator:   # shoulder (J2) and elbow (J3): 5010 360KV + printed planetary + MKS ODrive Mini
+  gear_ratio:
+    value: 4.909
+    unit: "-"
+    status: design
+    source: "1 + 86/22 from the tooth counts. Not checked against a measured output angle."
+  torque_constant:
+    value: 0.02297
+    unit: N.m/A
+    status: datasheet
+    source: "8.27 / KV with KV = 360 (motor label). Same value is saved on the drives."
+  current_limit:
+    value: 8.0
+    unit: A
+    status: design
+    source: "Firmware writes current_lim = 8 A at every enable."
+  gear_efficiency:
+    value: 1.0
+    unit: "-"
+    status: estimate
+    source: "Not measured. Losses are carried by the friction terms below instead. A torque test on one actuator would replace this."
+  # joint torque limit = gear_ratio x torque_constant x current_limit x efficiency = 0.90 N.m
+  pos_gain:
+    value: 175.0
+    unit: "(turn/s)/turn"
+    status: measured
+    source: "Tuned on the bench, BRINGUP_LOG.md goal 5; kept on the arm."
+  vel_gain:
+    shoulder: 0.06
+    elbow: 0.05
+    unit: "N.m/(turn/s), motor side"
+    status: measured
+    source: "Retuned on the assembled arm, Dec 12 (SH_GAINS / EL_GAINS in main.cpp). Bench value was 0.075."
+  vel_integrator_gain:
+    value: 0.4
+    unit: "N.m/(turn/s)/s, motor side"
+    status: measured
+    source: "Retuned on the assembled arm, Dec 12. Bench value was 2.5."
+  vel_limit:
+    value: 10.0
+    unit: "turn/s, motor side"
+    status: design
+    source: "Saved drive config (config.py)."
+  current_loop_bandwidth:
+    value: 1000.0
+    unit: rad/s
+    status: design
+    source: "ODrive 0.5.1 default current_control_bandwidth. Not read back from the board."
+  rotor_inertia:
+    value: 6.5e-6
+    unit: kg.m2, motor side
+    status: measured
+    source: "Fitted by sysid_bench.py to the bench step log tune_pos_180.csv (best fit 6.5e-6; anything from 6.0e-6 to 1.0e-5 fits within 10 %). It is an effective value for whatever spins at motor speed, and it depends on two things assumed here: the 1000 rad/s current loop and the CAD estimate of the output carrier's inertia. Total motor-side inertia with the carrier is about 1.1e-5."
+    prior:
+      value: 2.9e-5
+      status: estimate
+      source: "Guess before looking at the logs: about 40 g of bell and magnets at a 27 mm radius."
+  friction_coulomb:
+    value: 0.0582
+    unit: N.m, at the joint
+    status: measured
+    source: "Fitted by sysid_bench.py to the steady-speed parts of the bench moves g4b / g4c / g5_final: 0.52 A just to keep the unloaded gearbox turning. Actuator #1 only, no arm load. Friction from rest looks about 40 % higher (the gain-20 step stops 0.8 deg short), and under arm load it will be higher again."
+    prior:
+      value: 0.05
+      status: estimate
+      source: "Guess before looking at the logs."
+  friction_viscous:
+    value: 0.0
+    unit: N.m.s/rad, at the joint
+    status: measured
+    source: "Same fit. Current did not rise with speed between 0.6 and 5 motor turn/s (the slope came out slightly negative), so it is set to zero."
+    prior:
+      value: 0.01
+      status: estimate
+      source: "Guess before looking at the logs."
+  backlash:
+    value: 0.6
+    unit: deg, at the joint (total free play)
+    status: estimate
+    source: "From printed gear test pairs at 0.15 mm tooth clearance. Not measured on an assembled actuator."
+  output_friction:
+    value: 0.01
+    unit: N.m
+    status: estimate
+    source: "Seal drag of the 6810-2RS output bearing, acting on the link side of the backlash. Guess."
+
+servo:
+  ds3218:     # yaw (J1) and wrist (J4)
+    stall_torque:
+      value: 1.96
+      unit: N.m
+      status: datasheet
+      source: "DS3218: about 20 kg.cm at 6 V (19 at 5 V, 21.5 at 6.8 V)."
+    stiffness:
+      value: 30.0
+      unit: N.m/rad
+      status: estimate
+      source: "How hard the servo pushes back per radian of error. Chosen so it reaches stall torque at about 4 deg of error. Hobby servos do not publish this."
+    damping:
+      value: 1.0
+      unit: N.m.s/rad
+      status: estimate
+      source: "Stands in for the servo's internal gearing and back-EMF, which make it hard to back-drive. Guess."
+    armature:
+      value: 2.0e-3
+      unit: kg.m2
+      status: estimate
+      source: "Reflected inertia of the servo motor through its roughly 300:1 gear train. Guess."
+    friction:
+      value: 0.05
+      unit: N.m
+      status: estimate
+      source: "Gear train drag at the output. Guess."
+    mass:
+      value: 0.060
+      unit: kg
+      status: datasheet
+      source: "DS3218 datasheet, 60 g."
+  sg90:       # tool roll (J5)
+    stall_torque:
+      value: 0.16
+      unit: N.m
+      status: datasheet
+      source: "SG90: 1.8 kg.cm at 4.8 V (it runs from the 6 V rail here)."
+    stiffness:   {value: 3.0,    unit: N.m/rad,     status: estimate, source: "Guess, same reasoning as the DS3218."}
+    damping:     {value: 0.03,   unit: N.m.s/rad,   status: estimate, source: "Guess."}
+    armature:    {value: 5.0e-5, unit: kg.m2,       status: estimate, source: "Guess."}
+    friction:    {value: 0.005,  unit: N.m,         status: estimate, source: "Guess."}
+    mass:        {value: 0.009,  unit: kg,          status: datasheet, source: "SG90 datasheet, 9 g."}
+
+spring:   # shoulder gravity-balance spring, McMaster 9433K504
+  rate:
+    value: 415.0
+    unit: N/m
+    status: datasheet
+    source: "2.37 lbf/in (README_spring.txt, McMaster 9433K504). Not measured on the fitted spring."
+  free_length:
+    value: 0.0826
+    unit: m
+    status: datasheet
+    source: "3.25 in, hook to hook."
+  initial_tension:
+    value: 8.9
+    unit: N
+    status: datasheet
+    source: "2 lbf: force needed before the coils start to open."
+
+print:
+  petg_density:
+    value: 1250.0
+    unit: kg/m3
+    status: datasheet
+    source: "Bambu PETG Basic filament profile saved in the print projects."
+  infill_note:
+    value: "4 walls + 20 % grid infill for links, housings and covers; 5 walls + 20-30 % for gears and carriers; 3 walls + 15 % for the can parts; 4 walls + 30 % for the tower; 5 top / 3 bottom layers at 0.2 mm."
+    status: design
+    source: "CHECKLIST.txt and the per-object settings inside upper_arm_v10.3mf, shoulder.3mf and 'print roud2.3mf'. tools/cad_extract.py turns these into a plastic volume for each part: solid skin plus sparse infill."
+
+# ---------------------------------------------------------------------------------------
+# Masses. Printed parts: CAD volume x the print settings above (status estimate, because
+# no part has been weighed). Bought parts: datasheet. `shape` says how the mass is spread:
+#   cad      use the part's own shape from params/cad_parts.json
+#   cylinder solid cylinder, radius r, length h, along `axis`
+#   ring     hollow cylinder, r_in..r_out, length h, along `axis`
+#   box      size [x, y, z]
+#   rod      thin rod of length h along `axis`
+# `pos` is the centre of the mass in the link's own frame (m): x along the link from its
+# joint axis, y along the joint axes (left), z up when the link is level.
+# `act` places a part inside an actuator instead: distance along the actuator's axis from
+# the motor's bottom face (the stack in Actuator_v1/README.md).
+# ---------------------------------------------------------------------------------------
+measured_link_mass:   # weigh a whole link assembly? put kg here and the parts are scaled to match
+  tower: null         # everything that turns with the yaw joint up to the shoulder flange
+  upper_arm: null     # upper arm plate + shoulder output parts + the whole elbow actuator body
+  forearm: null       # forearm plate + elbow output parts + wrist servo
+  wrist: null         # wrist link + SG90
+  tool: null          # tool adapter + stub + fork
+
+masses:
+  tower:
+    - {name: tower_v19,        mass: 0.2261, shape: cad, status: estimate, source: "CAD volume 408 cm3, 44 % filled"}
+    - {name: yaw_hub,          mass: 0.0077, shape: cylinder, r: 0.023, h: 0.011, axis: z, pos: [0, 0, -0.004], status: estimate, source: "yaw_hub_v12 CAD volume, 67 % filled"}
+    - {name: lazy_susan_top,   mass: 0.050,  shape: ring, r_in: 0.035, r_out: 0.050, h: 0.004, axis: z, pos: [0, 0, 0.0], status: estimate, source: "Half of a 4 in aluminium lazy susan. Not weighed."}
+    - {name: J2_housing,       mass: 0.0956, shape: cad, status: estimate, source: "CAD volume 143.5 cm3, 53 % filled"}
+    - {name: J2_cover,         mass: 0.0341, shape: cad, status: estimate, source: "CAD volume 43.9 cm3, 62 % filled"}
+    - {name: J2_base,          mass: 0.0271, shape: cad, status: estimate, source: "CAD volume 23.6 cm3, 92 % filled (thin walls)"}
+    - {name: J2_rear_cap,      mass: 0.0162, shape: cad, status: estimate, source: "CAD volume 13.0 cm3, printed solid (thin walls)"}
+    - {name: J2_flare_ring,    mass: 0.0117, shape: cad, status: estimate, source: "CAD volume 9.4 cm3, printed solid (thin walls)"}
+    - {name: J2_board,         mass: 0.067,  shape: cad, status: measured, source: "MKS ODrive Mini, about 67 g (HANDOFF_v13.md, weighed by Awais)"}
+    - {name: J2_motor,         mass: 0.089,  shape: cylinder, r: 0.029, h: 0.020, axis: y, act: {joint: J2, z: 0.010}, status: datasheet, source: "5010 360KV, 89 g"}
+    - {name: J2_ring_gear,     mass: 0.0208, shape: ring, r_in: 0.043, r_out: 0.052, h: 0.0205, axis: y, act: {joint: J2, z: 0.030}, status: estimate, source: "ring_86T CAD volume 16.7 cm3, printed solid (thin section)"}
+    - {name: J2_sun_and_magnet, mass: 0.0066, shape: cylinder, r: 0.011, h: 0.0155, axis: y, act: {joint: J2, z: 0.028}, status: estimate, source: "sun_22T CAD 4.6 g + magnet cup and magnet about 2 g"}
+    - {name: J2_bearing_6810,  mass: 0.052,  shape: ring, r_in: 0.025, r_out: 0.0325, h: 0.007, axis: y, act: {joint: J2, z: 0.0555}, status: datasheet, source: "6810-2RS (61810), 52 g"}
+    - {name: J2_fasteners,     mass: 0.025,  shape: ring, r_in: 0.020, r_out: 0.050, h: 0.050, axis: y, act: {joint: J2, z: 0.020}, status: estimate, source: "About 25 heat-set inserts and 25 M3 screws in the housing, cover and can. Counted from the hardware list, not weighed."}
+  upper_arm:
+    - {name: upper_arm_v10,    mass: 0.1030, shape: cad, status: estimate, source: "CAD volume 195.2 cm3, 42 % filled"}
+    - {name: J2_flange,        mass: 0.0150, shape: cad, status: estimate, source: "CAD volume 17.1 cm3, 70 % filled"}
+    - {name: J2_carrier,       mass: 0.0590, shape: cylinder, r: 0.036, h: 0.040, axis: y, act: {joint: J2, z: 0.039}, status: estimate, source: "carrier_front 42.0 g + carrier_rear 17.0 g from CAD volume"}
+    - {name: J2_planet_set,    mass: 0.0519, shape: ring, r_in: 0.011, r_out: 0.043, h: 0.011, axis: y, act: {joint: J2, z: 0.030}, status: estimate, source: "3 printed planets 8.1 g (CAD) + 6 x 625ZZ at 5 g (datasheet) + 3 steel dowels 5 x 30 mm at 4.6 g"}
+    - {name: J2_output_screws, mass: 0.008,  shape: ring, r_in: 0.015, r_out: 0.027, h: 0.020, axis: y, act: {joint: J2, z: 0.055}, status: estimate, source: "6 x M3x10, 3 x M3x20 and their inserts"}
+    - {name: J3_housing,       mass: 0.0956, shape: cad, status: estimate, source: "Same part as J2_housing"}
+    - {name: J3_cover,         mass: 0.0341, shape: cad, status: estimate, source: "Same part as J2_cover"}
+    - {name: J3_base,          mass: 0.0271, shape: cad, status: estimate, source: "Same part as J2_base"}
+    - {name: J3_rear_cap,      mass: 0.0162, shape: cad, status: estimate, source: "Same part as J2_rear_cap"}
+    - {name: J3_flare_ring,    mass: 0.0117, shape: cad, status: estimate, source: "Same part as J2_flare_ring"}
+    - {name: J3_board,         mass: 0.067,  shape: cad, status: measured, source: "MKS ODrive Mini, about 67 g"}
+    - {name: J3_motor,         mass: 0.089,  shape: cylinder, r: 0.029, h: 0.020, axis: y, act: {joint: J3, z: 0.010}, status: datasheet, source: "5010 360KV, 89 g"}
+    - {name: J3_ring_gear,     mass: 0.0208, shape: ring, r_in: 0.043, r_out: 0.052, h: 0.0205, axis: y, act: {joint: J3, z: 0.030}, status: estimate, source: "Same part as J2_ring_gear"}
+    - {name: J3_sun_and_magnet, mass: 0.0066, shape: cylinder, r: 0.011, h: 0.0155, axis: y, act: {joint: J3, z: 0.028}, status: estimate, source: "Same as J2"}
+    - {name: J3_bearing_6810,  mass: 0.052,  shape: ring, r_in: 0.025, r_out: 0.0325, h: 0.007, axis: y, act: {joint: J3, z: 0.0555}, status: datasheet, source: "6810-2RS, 52 g"}
+    - {name: J3_fasteners,     mass: 0.025,  shape: ring, r_in: 0.020, r_out: 0.050, h: 0.050, axis: y, act: {joint: J3, z: 0.020}, status: estimate, source: "Same count as J2"}
+    - {name: spring_share,     mass: 0.010,  shape: cylinder, r: 0.008, h: 0.011, axis: y, pos: [-0.044, 0.065, 0], status: estimate, source: "Half the spring's weight plus washer and screw, carried at the post. Guess."}
+  forearm:
+    - {name: forearm_v6,       mass: 0.0576, shape: cad, status: estimate, source: "CAD volume 100.6 cm3, 46 % filled"}
+    - {name: J3_flange,        mass: 0.0150, shape: cad, status: estimate, source: "CAD volume 17.1 cm3, 70 % filled"}
+    - {name: J3_carrier,       mass: 0.0590, shape: cylinder, r: 0.036, h: 0.040, axis: y, act: {joint: J3, z: 0.039}, status: estimate, source: "Same as J2_carrier"}
+    - {name: J3_planet_set,    mass: 0.0519, shape: ring, r_in: 0.011, r_out: 0.043, h: 0.011, axis: y, act: {joint: J3, z: 0.030}, status: estimate, source: "Same as J2_planet_set"}
+    - {name: J3_output_screws, mass: 0.008,  shape: ring, r_in: 0.015, r_out: 0.027, h: 0.020, axis: y, act: {joint: J3, z: 0.055}, status: estimate, source: "Same as J2"}
+    - {name: wrist_servo,      mass: 0.060,  shape: box, size: [0.040, 0.040, 0.020], pos: [0.171, 0.080, 0], status: datasheet, source: "DS3218, 60 g, sitting in the forearm pocket (position along y is a guess)"}
+  wrist:
+    - {name: wrist_link_v4,    mass: 0.0116, shape: box, size: [0.051, 0.024, 0.045], pos: [0.0087, 0.102, 0.002], status: estimate, source: "CAD volume 14.9 cm3, 62 % filled"}
+    - {name: servo_horn,       mass: 0.004,  shape: cylinder, r: 0.010, h: 0.006, axis: y, pos: [0, 0.095, 0], status: estimate, source: "DS3218 metal horn and screw. Guess."}
+    - {name: tool_servo,       mass: 0.009,  shape: box, size: [0.027, 0.023, 0.012], pos: [0.020, 0.111, 0], status: datasheet, source: "SG90, 9 g"}
+  tool:
+    - {name: tool_adapter_v4,  mass: 0.0071, shape: cylinder, r: 0.018, h: 0.007, axis: x, pos: [0.039, 0.111, 0], status: estimate, source: "CAD volume 7.4 cm3, 77 % filled"}
+    - {name: fork_stub,        mass: 0.0071, shape: box, size: [0.039, 0.014, 0.014], pos: [0.058, 0.111, 0], status: estimate, source: "fork_tool_v2 CAD volume 6.1 cm3, 94 % filled"}
+    - {name: fork,             mass: 0.030,  shape: rod, h: 0.200, axis: x, pos: [0.180, 0.111, 0], status: estimate, source: "A table fork fixed to the stub, reaching 280 mm from the wrist axle. Weight is a guess (a steel fork is 30-45 g, a plastic one about 5 g). WEIGH IT."}
