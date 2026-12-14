@@ -137,7 +137,7 @@ class IKController:
 
 class IKOffsetController(IKController):
     """The baseline plus one hand calibration: gravity makes each gearbox rest at the low
-    side of its backlash, so ask the shoulder and elbow for half the backlash more.
+    side of its backlash, so ask the shoulder and elbow each for half of its own backlash more.
 
     This is what an engineer would do after measuring the sag once. It assumes gravity
     always wins against the spring, which is true for the nominal arm.
@@ -146,8 +146,9 @@ class IKOffsetController(IKController):
 
     def reset(self, env):
         super().reset(env)
-        half_backlash = np.radians(env.sim.P["actuator"]["backlash"]["value"]) / 2
-        self.q = self.q + np.array([0.0, half_backlash, half_backlash, 0.0])
+        B = env.sim.P["actuator"]["backlash"]
+        half = [np.radians(B[j]["value"]) / 2 for j in ("shoulder", "elbow")]
+        self.q = self.q + np.array([0.0, half[0], half[1], 0.0])
 
 
 class PPOController:

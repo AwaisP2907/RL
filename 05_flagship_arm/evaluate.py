@@ -67,19 +67,19 @@ def holding_check(mass, fric):
     import mujoco
     env = ReachEnv()
     s = env.sim
-    s.set_dynamics(mass, 1.0)
+    s.set_dynamics(mass, fric)
     over, stuck, worst = 0, 0, 0.0
-    friction = fric * (val(s.P, "actuator.friction_coulomb") + val(s.P, "actuator.output_friction"))
     for _, goal in tasks.test_set(env.kin):
         q, _ = env.kin.ik(goal)
         mujoco.mj_resetData(s.model, s.data)
         for i, j in enumerate(["yaw", "shoulder", "elbow", "wrist"]):
             s.data.qpos[s.qadr[j]] = q[i]
         mujoco.mj_forward(s.model, s.data)
-        need = max(abs(s.data.qfrc_bias[s.vadr[j]] - s.data.qfrc_passive[s.vadr[j]]) for j in ("shoulder", "elbow"))
+        loads = {j: abs(s.holding_torque(j)) for j in ("shoulder", "elbow")}
+        need = max(loads.values())
         worst = max(worst, need)
         over += need > s.D["tau_max"]
-        stuck += need + friction > s.D["tau_max"]
+        stuck += any(loads[j] + s.friction_at(j, loads[j]) > s.D["tau_max"] for j in loads)
     return int(over), int(stuck), float(worst), float(s.D["tau_max"])
 
 

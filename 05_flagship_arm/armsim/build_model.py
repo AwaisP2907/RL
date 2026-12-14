@@ -112,12 +112,16 @@ def arm_xml(P=None, timestep=0.0005):
     d_tool, z_table = G("tool_lateral_offset"), -G("base_stack_height")
     y_spr = G("spring_plane_y")
     lim = D["limits_rad"]
-    half_bl = math.radians(val(P, "actuator.backlash")) / 2
-    fc, fv, f_out = val(P, "actuator.friction_coulomb"), val(P, "actuator.friction_viscous"), val(P, "actuator.output_friction")
+    half_bl = {j: math.radians(val(P, f"actuator.backlash.{j}")) / 2 for j in ("shoulder", "elbow")}
+    fv, f_out = val(P, "actuator.friction_viscous"), val(P, "actuator.output_friction")
+    # Motor-side friction written into the file is each joint's zero-load value. ArmSim
+    # raises it with the load the joint is holding while the simulation runs (sim.py).
+    fc = {j: val(P, f"actuator.friction_on_arm.{j}.base") for j in ("shoulder", "elbow")}
     ds, sg = P["servo"]["ds3218"], P["servo"]["sg90"]
     sv = lambda s, k: s[k]["value"]
     # extension spring: force = initial tension + rate x (length - free length), written as rate x (length - L0')
-    k_spr = val(P, "spring.rate")
+    # rate = the catalogue rate + the fitted extra pull (see spring.extra_rate in the parameters file)
+    k_spr = val(P, "spring.rate") + val(P, "spring.extra_rate")
     L0_eff = val(P, "spring.free_length") - val(P, "spring.initial_tension") / k_spr
 
     mesh_names = ["tower_v19", "upper_arm_v10", "forearm_v6", "servo_base_v5", "yaw_hub_v12",
@@ -176,11 +180,11 @@ def arm_xml(P=None, timestep=0.0005):
     <default class="visual"><geom contype="0" conaffinity="0" group="1" mass="0"/></default>
     <default class="collision"><geom contype="1" conaffinity="0" group="3" mass="0" rgba="1 0 0 0.3"/></default>
     <default class="drive">   <!-- shoulder / elbow, motor side: what the encoder reads -->
-      <joint type="hinge" axis="0 -1 0" armature="{D['armature']:.6e}" frictionloss="{fc}" damping="{fv}"
+      <joint type="hinge" axis="0 -1 0" armature="{D['armature']:.6e}" damping="{fv}"
              solreffriction="0.002 1" solimpfriction="0.995 0.9995 0.001"/>
     </default>
     <default class="backlash">   <!-- free play between the gear train and the link -->
-      <joint type="hinge" axis="0 -1 0" range="{-half_bl:.6f} {half_bl:.6f}" frictionloss="{f_out}" damping="0.02"
+      <joint type="hinge" axis="0 -1 0" frictionloss="{f_out}" damping="0.02"
              solreflimit="0.002 1" solimplimit="0.95 0.99 0.0005"/>
     </default>
   </default>
@@ -207,10 +211,10 @@ def arm_xml(P=None, timestep=0.0005):
       <site name="spring_tower" pos="0 {y_spr} {H - G('spring_tower_anchor_below_axis'):.4f}" size="0.004" rgba="0.3 0.3 0.3 1"/>
 
       <body name="shoulder_rotor" pos="0 0 {H}">
-        <joint name="shoulder" class="drive" range="-0.8727 4.0143"/>   <!-- CAD clears -50..230 deg; the firmware limits are applied to the commands -->
+        <joint name="shoulder" class="drive" frictionloss="{fc['shoulder']:.5f}" range="-0.8727 4.0143"/>   <!-- CAD clears -50..230 deg; the firmware limits are applied to the commands -->
         <inertial pos="0 0 0" mass="1e-5" diaginertia="1e-8 1e-8 1e-8"/>
         <body name="upper_arm">
-          <joint name="shoulder_backlash" class="backlash"/>
+          <joint name="shoulder_backlash" class="backlash" range="{-half_bl['shoulder']:.6f} {half_bl['shoulder']:.6f}"/>
           {_inertial_xml(L['upper_arm'])}
           {vis('upper_arm_v10', 'orange')}
           {vis('J2_flange', 'grey')}
@@ -218,10 +222,10 @@ def arm_xml(P=None, timestep=0.0005):
           <site name="spring_arm" pos="{-G('spring_arm_anchor_behind_axis')} {y_spr} 0" size="0.004" rgba="0.3 0.3 0.3 1"/>
 
           <body name="elbow_rotor" pos="{L1} 0 0">
-            <joint name="elbow" class="drive" range="-2.2689 2.2689"/>   <!-- CAD clears +-130 deg -->
+            <joint name="elbow" class="drive" frictionloss="{fc['elbow']:.5f}" range="-2.2689 2.2689"/>   <!-- CAD clears +-130 deg -->
             <inertial pos="0 0 0" mass="1e-5" diaginertia="1e-8 1e-8 1e-8"/>
             <body name="forearm">
-              <joint name="elbow_backlash" class="backlash"/>
+              <joint name="elbow_backlash" class="backlash" range="{-half_bl['elbow']:.6f} {half_bl['elbow']:.6f}"/>
               {_inertial_xml(L['forearm'])}
               {vis('forearm_v6', 'orange')}
               {vis('J3_flange', 'grey')}
@@ -293,7 +297,7 @@ def bench_xml(P=None, timestep=0.000125, rotor_inertia=None, friction_coulomb=No
     Jr = rotor_inertia if rotor_inertia is not None else val(P, "actuator.rotor_inertia")
     fc = friction_coulomb if friction_coulomb is not None else val(P, "actuator.friction_coulomb")
     fv = friction_viscous if friction_viscous is not None else val(P, "actuator.friction_viscous")
-    bl = backlash_deg if backlash_deg is not None else val(P, "actuator.backlash")
+    bl = backlash_deg if backlash_deg is not None else val(P, "actuator.backlash.bench")
     half_bl = math.radians(bl) / 2
     # what turns with the output on the bench: carriers, planets, bearings, dowels, flange, screws
     out_parts = [p for p in P["masses"]["upper_arm"] if p["name"] in

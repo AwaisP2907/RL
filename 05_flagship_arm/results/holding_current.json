@@ -1,109 +1,265 @@
 {
-  "measured_A": {
-    "20": 2.8,
-    "75": 8.0
-  },
-  "current_limit_A": 8.0,
-  "model_A": {
-    "elbow -95, shoulder 5": {
-      "current_A": 3.06,
-      "gravity_Nm": 1.592,
-      "spring_Nm": 1.247
-    },
-    "elbow -95, shoulder 20": {
-      "current_A": 4.49,
-      "gravity_Nm": 1.586,
-      "spring_Nm": 1.08
-    },
-    "elbow -95, shoulder 40": {
-      "current_A": 5.86,
-      "gravity_Nm": 1.411,
-      "spring_Nm": 0.75
-    },
-    "elbow -95, shoulder 60": {
-      "current_A": 5.93,
-      "gravity_Nm": 1.065,
-      "spring_Nm": 0.396
-    },
-    "elbow -95, shoulder 75": {
-      "current_A": 4.81,
-      "gravity_Nm": 0.719,
-      "spring_Nm": 0.176
-    },
-    "elbow -60, shoulder 5": {
-      "current_A": 4.7,
-      "gravity_Nm": 1.777,
-      "spring_Nm": 1.247
-    },
-    "elbow -60, shoulder 20": {
-      "current_A": 5.94,
-      "gravity_Nm": 1.749,
-      "spring_Nm": 1.08
-    },
-    "elbow -60, shoulder 40": {
-      "current_A": 6.9,
-      "gravity_Nm": 1.528,
-      "spring_Nm": 0.75
-    },
-    "elbow -60, shoulder 60": {
-      "current_A": 6.44,
-      "gravity_Nm": 1.123,
-      "spring_Nm": 0.396
-    },
-    "elbow -60, shoulder 75": {
-      "current_A": 4.89,
-      "gravity_Nm": 0.727,
-      "spring_Nm": 0.176
-    },
-    "elbow -30, shoulder 5": {
-      "current_A": 5.65,
-      "gravity_Nm": 1.884,
-      "spring_Nm": 1.247
-    },
-    "elbow -30, shoulder 20": {
-      "current_A": 6.56,
-      "gravity_Nm": 1.82,
-      "spring_Nm": 1.08
-    },
-    "elbow -30, shoulder 40": {
-      "current_A": 7.03,
-      "gravity_Nm": 1.543,
-      "spring_Nm": 0.75
-    },
-    "elbow -30, shoulder 60": {
-      "current_A": 6.06,
-      "gravity_Nm": 1.08,
-      "spring_Nm": 0.396
-    },
-    "elbow -30, shoulder 75": {
-      "current_A": 4.14,
-      "gravity_Nm": 0.643,
-      "spring_Nm": 0.176
-    },
-    "elbow 0, shoulder 5": {
-      "current_A": 5.9,
-      "gravity_Nm": 1.913,
-      "spring_Nm": 1.247
-    },
-    "elbow 0, shoulder 20": {
-      "current_A": 6.43,
-      "gravity_Nm": 1.805,
-      "spring_Nm": 1.08
-    },
-    "elbow 0, shoulder 40": {
-      "current_A": 6.4,
-      "gravity_Nm": 1.472,
-      "spring_Nm": 0.75
-    },
-    "elbow 0, shoulder 60": {
-      "current_A": 5.01,
-      "gravity_Nm": 0.962,
-      "spring_Nm": 0.396
-    },
-    "elbow 0, shoulder 75": {
-      "current_A": 2.86,
-      "gravity_Nm": 0.499,
-      "spring_Nm": 0.176
+  "note": "Simulated sweeps processed like the real Dec 14 logs. Elbow readings taken as 5.5 deg high.",
+  "shoulder_sweep": {
+    "by_angle": [
+      {
+        "angle_deg": 12.0,
+        "hold_real_A": 1.32,
+        "hold_sim_before_A": 4.23,
+        "hold_sim_A": 1.54,
+        "friction_real_A": 0.69,
+        "friction_sim_A": 0.74
+      },
+      {
+        "angle_deg": 15.0,
+        "hold_real_A": 1.84,
+        "hold_sim_before_A": 4.48,
+        "hold_sim_A": 1.87,
+        "friction_real_A": 0.86,
+        "friction_sim_A": 0.81
+      },
+      {
+        "angle_deg": 18.0,
+        "hold_real_A": 2.22,
+        "hold_sim_before_A": 4.72,
+        "hold_sim_A": 2.21,
+        "friction_real_A": 0.88,
+        "friction_sim_A": 0.75
+      },
+      {
+        "angle_deg": 21.0,
+        "hold_real_A": 2.64,
+        "hold_sim_before_A": 4.95,
+        "hold_sim_A": 2.55,
+        "friction_real_A": 0.81,
+        "friction_sim_A": 0.84
+      },
+      {
+        "angle_deg": 24.0,
+        "hold_real_A": 2.73,
+        "hold_sim_before_A": 5.17,
+        "hold_sim_A": 2.91,
+        "friction_real_A": 0.83,
+        "friction_sim_A": 0.81
+      },
+      {
+        "angle_deg": 27.0,
+        "hold_real_A": 3.44,
+        "hold_sim_before_A": 5.37,
+        "hold_sim_A": 3.2,
+        "friction_real_A": 1.06,
+        "friction_sim_A": 0.91
+      },
+      {
+        "angle_deg": 30.0,
+        "hold_real_A": 3.9,
+        "hold_sim_before_A": 5.55,
+        "hold_sim_A": 3.54,
+        "friction_real_A": 1.02,
+        "friction_sim_A": 0.86
+      },
+      {
+        "angle_deg": 33.0,
+        "hold_real_A": 4.09,
+        "hold_sim_before_A": 5.71,
+        "hold_sim_A": 3.8,
+        "friction_real_A": 0.83,
+        "friction_sim_A": 0.92
+      }
+    ],
+    "summary": {
+      "hold_rms_before_A": 2.3,
+      "hold_worst_before_A": 2.91,
+      "hold_rms_A": 0.21,
+      "hold_worst_A": 0.35,
+      "hold_worst_at_deg": 30.0,
+      "friction_rms_A": 0.1,
+      "friction_worst_A": 0.15
     }
-  }
+  },
+  "elbow_sweep": {
+    "by_angle": [
+      {
+        "angle_deg": -82.0,
+        "hold_real_A": 0.66,
+        "hold_sim_before_A": 1.04,
+        "hold_sim_A": 0.78,
+        "friction_real_A": 0.29,
+        "friction_sim_A": 0.29
+      },
+      {
+        "angle_deg": -78.0,
+        "hold_real_A": 1.03,
+        "hold_sim_before_A": 1.18,
+        "hold_sim_A": 0.91,
+        "friction_real_A": 0.31,
+        "friction_sim_A": 0.31
+      },
+      {
+        "angle_deg": -74.0,
+        "hold_real_A": 1.01,
+        "hold_sim_before_A": 1.32,
+        "hold_sim_A": 1.04,
+        "friction_real_A": 0.31,
+        "friction_sim_A": 0.34
+      },
+      {
+        "angle_deg": -70.0,
+        "hold_real_A": 1.1,
+        "hold_sim_before_A": 1.46,
+        "hold_sim_A": 1.17,
+        "friction_real_A": 0.45,
+        "friction_sim_A": 0.36
+      },
+      {
+        "angle_deg": -66.0,
+        "hold_real_A": 1.36,
+        "hold_sim_before_A": 1.58,
+        "hold_sim_A": 1.29,
+        "friction_real_A": 0.36,
+        "friction_sim_A": 0.38
+      },
+      {
+        "angle_deg": -62.0,
+        "hold_real_A": 1.33,
+        "hold_sim_before_A": 1.7,
+        "hold_sim_A": 1.4,
+        "friction_real_A": 0.37,
+        "friction_sim_A": 0.41
+      },
+      {
+        "angle_deg": -58.0,
+        "hold_real_A": 1.66,
+        "hold_sim_before_A": 1.81,
+        "hold_sim_A": 1.51,
+        "friction_real_A": 0.45,
+        "friction_sim_A": 0.43
+      },
+      {
+        "angle_deg": -54.0,
+        "hold_real_A": 1.68,
+        "hold_sim_before_A": 1.92,
+        "hold_sim_A": 1.61,
+        "friction_real_A": 0.45,
+        "friction_sim_A": 0.44
+      },
+      {
+        "angle_deg": -50.0,
+        "hold_real_A": 1.67,
+        "hold_sim_before_A": 2.01,
+        "hold_sim_A": 1.7,
+        "friction_real_A": 0.49,
+        "friction_sim_A": 0.46
+      }
+    ],
+    "summary": {
+      "hold_rms_before_A": 0.29,
+      "hold_worst_before_A": 0.38,
+      "hold_rms_A": 0.09,
+      "hold_worst_A": 0.15,
+      "hold_worst_at_deg": -58.0,
+      "friction_rms_A": 0.04,
+      "friction_worst_A": 0.09
+    }
+  },
+  "workspace_model_only": {
+    "shoulder 5, elbow -95": {
+      "shoulder_A": 0.76,
+      "elbow_A": 0.34
+    },
+    "shoulder 20, elbow -95": {
+      "shoulder_A": 2.5,
+      "elbow_A": 0.89
+    },
+    "shoulder 35, elbow -95": {
+      "shoulder_A": 4.09,
+      "elbow_A": 1.39
+    },
+    "shoulder 50, elbow -95": {
+      "shoulder_A": 5.08,
+      "elbow_A": 1.82
+    },
+    "shoulder 60, elbow -95": {
+      "shoulder_A": 5.18,
+      "elbow_A": 2.06
+    },
+    "shoulder 70, elbow -95": {
+      "shoulder_A": 4.73,
+      "elbow_A": 2.24
+    },
+    "shoulder 5, elbow -60": {
+      "shoulder_A": 1.96,
+      "elbow_A": 1.54
+    },
+    "shoulder 20, elbow -60": {
+      "shoulder_A": 3.57,
+      "elbow_A": 1.95
+    },
+    "shoulder 35, elbow -60": {
+      "shoulder_A": 4.94,
+      "elbow_A": 2.24
+    },
+    "shoulder 50, elbow -60": {
+      "shoulder_A": 5.66,
+      "elbow_A": 2.4
+    },
+    "shoulder 60, elbow -60": {
+      "shoulder_A": 5.56,
+      "elbow_A": 2.44
+    },
+    "shoulder 70, elbow -60": {
+      "shoulder_A": 4.9,
+      "elbow_A": 2.4
+    },
+    "shoulder 5, elbow -30": {
+      "shoulder_A": 2.66,
+      "elbow_A": 2.24
+    },
+    "shoulder 20, elbow -30": {
+      "shoulder_A": 4.02,
+      "elbow_A": 2.4
+    },
+    "shoulder 35, elbow -30": {
+      "shoulder_A": 5.13,
+      "elbow_A": 2.43
+    },
+    "shoulder 50, elbow -30": {
+      "shoulder_A": 5.57,
+      "elbow_A": 2.31
+    },
+    "shoulder 60, elbow -30": {
+      "shoulder_A": 5.28,
+      "elbow_A": 2.16
+    },
+    "shoulder 70, elbow -30": {
+      "shoulder_A": 4.44,
+      "elbow_A": 1.95
+    },
+    "shoulder 5, elbow 0": {
+      "shoulder_A": 2.85,
+      "elbow_A": 2.43
+    },
+    "shoulder 20, elbow 0": {
+      "shoulder_A": 3.93,
+      "elbow_A": 2.31
+    },
+    "shoulder 35, elbow 0": {
+      "shoulder_A": 4.76,
+      "elbow_A": 2.06
+    },
+    "shoulder 50, elbow 0": {
+      "shoulder_A": 4.95,
+      "elbow_A": 1.69
+    },
+    "shoulder 60, elbow 0": {
+      "shoulder_A": 4.51,
+      "elbow_A": 1.39
+    },
+    "shoulder 70, elbow 0": {
+      "shoulder_A": 3.55,
+      "elbow_A": 1.05
+    }
+  },
+  "workspace_largest_A": 5.661555564327819,
+  "earlier_notes": "HANDOFF.md recorded about 2.8 A at a shoulder angle of 20 deg and the 8 A limit near 75 deg. Both were taken before the shoulder encoder was re-aligned on Dec 14 and without the elbow pose written down. The Dec 14 sweep gives 2.5 A at 20 deg with the elbow folded."
 }

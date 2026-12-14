@@ -161,7 +161,7 @@ actuator:   # shoulder (J2) and elbow (J3): 5010 360KV + printed planetary + MKS
     value: 0.0582
     unit: N.m, at the joint
     status: measured
-    source: "Fitted by sysid_bench.py to the steady-speed parts of the bench moves g4b / g4c / g5_final: 0.52 A just to keep the unloaded gearbox turning. Actuator #1 only, no arm load. Friction from rest looks about 40 % higher (the gain-20 step stops 0.8 deg short), and under arm load it will be higher again."
+    source: "BARE ACTUATOR, used only by the bench model (bench_actuator.xml). Fitted by sysid_bench.py to the steady-speed parts of the bench moves g4b / g4c / g5_final: 0.52 A just to keep the unloaded gearbox turning. Actuator #1 only, no arm load. Friction from rest looks about 40 % higher (the gain-20 step stops 0.8 deg short). The arm model uses friction_on_arm below instead."
     prior:
       value: 0.05
       status: estimate
@@ -170,21 +170,73 @@ actuator:   # shoulder (J2) and elbow (J3): 5010 360KV + printed planetary + MKS
     value: 0.0
     unit: N.m.s/rad, at the joint
     status: measured
-    source: "Same fit. Current did not rise with speed between 0.6 and 5 motor turn/s (the slope came out slightly negative), so it is set to zero."
+    source: "Same fit. Current did not rise with speed between 0.6 and 5 motor turn/s (the slope came out slightly negative), so it is set to zero. Confirmed on the built arm on Dec 14: friction was lower at 8 deg/s than at 3 deg/s on both joints (shoulder 0.75 against 1.00 A, elbow 0.36 against 0.42 A), so there is still no viscous term to add."
     prior:
       value: 0.01
       status: estimate
       source: "Guess before looking at the logs."
-  backlash:
-    value: 0.6
-    unit: deg, at the joint (total free play)
-    status: estimate
-    source: "From printed gear test pairs at 0.15 mm tooth clearance. Not measured on an assembled actuator."
+  friction_on_arm:
+    # Friction of each joint with the arm attached, from the Dec 14 slow sweeps
+    # (bench_logs/friction_sh_20261214_124141.csv and friction_el_20261214_124231.csv),
+    # fitted by fit_arm_logs.py. friction = (current going up - current coming down) / 2.
+    # The model uses   friction = base + load_coefficient x |torque the joint is holding|
+    # and, outside the loads that were actually measured (load_range), holds the friction
+    # at the nearest measured value instead of extending the line.
+    shoulder:
+      base:
+        value: 0.0728
+        unit: N.m, at the joint
+        status: measured
+        source: "0.65 +- 0.13 A at zero load: the intercept of friction against holding current over the shoulder sweep (10-35 deg, elbow folded, 3 and 8 deg/s pooled). Mean friction over the sweep was 0.87 A, against 0.52 A for the bare actuator."
+      load_coefficient:
+        value: 0.081
+        unit: N.m of friction per N.m held
+        status: measured
+        source: "Slope of the same line: 0.081 +- 0.046, which is 1.8 standard errors, so the shoulder data on its own only SUGGESTS that friction grows with load (clear at 3 deg/s: 0.107 +- 0.030; inside the noise at 8 deg/s: 0.044 +- 0.052). It is kept because the elbow shows the same effect clearly and the two gearboxes are the same design. Over the measured range it moves friction from 0.75 A to 0.98 A. Angle and load rise together in this sweep, so the log cannot say whether it is really load or angle."
+      load_range:
+        value: [0.139, 0.465]
+        unit: N.m
+        status: measured
+        source: "Holding torque covered by the sweep (1.23 to 4.12 A)."
+    elbow:
+      base:
+        value: 0.0174
+        unit: N.m, at the joint
+        status: measured
+        source: "0.15 +- 0.06 A at zero load, elbow sweep (-85 to -45 deg, shoulder at 10 deg, 3 and 8 deg/s pooled). Mean friction over the sweep was 0.39 A. The intercept is an extrapolation: the lightest load in the sweep was 0.63 A, where friction was about 0.27 A, and that is the least friction the model ever uses."
+      load_coefficient:
+        value: 0.183
+        unit: N.m of friction per N.m held
+        status: measured
+        source: "Slope 0.183 +- 0.046 (4.0 standard errors), and the same at both speeds (0.173 and 0.184). The elbow data supports load-dependent friction."
+      load_range:
+        value: [0.071, 0.193]
+        unit: N.m
+        status: measured
+        source: "Holding torque covered by the sweep (0.63 to 1.71 A)."
+  backlash:   # total free play at the joint, in degrees. Half of it is the sag below the encoder reading.
+    shoulder:
+      value: 0.8
+      unit: deg
+      status: measured
+      source: "Dec 14 creep test, backlash_sh_20261214_124552.csv: the link was held still BY HAND while the motor crept in 0.05 deg steps; the play is the width of the flat, near-zero-current stretch. fit_arm_logs.py finds 0.95 deg (first pass) and 0.61 deg (return pass); the third pass has no flat stretch (hand drift). By eye 0.7 to 1.0 deg. ROUGH: the hand gives a little, which probably makes these slightly high. A clamped repeat would tighten it."
+      prior: {value: 0.6, status: estimate, source: "From printed gear test pairs at 0.15 mm tooth clearance, before any assembled actuator was measured."}
+    elbow:
+      value: 0.45
+      unit: deg
+      status: measured
+      source: "Same test, backlash_el_20261214_124654.csv. fit_arm_logs.py finds 0.57 deg (return pass) and 0.30 deg (third pass); the first pass did not reach both sides. By eye 0.4 to 0.6 deg. Same caveat: hand-held, rough, probably slightly high."
+      prior: {value: 0.6, status: estimate, source: "As for the shoulder."}
+    bench:
+      value: 0.625
+      unit: deg
+      status: measured
+      source: "Used only by the bench model (bench_actuator.xml). The bench logs came from 'actuator #1' and it is not recorded which joint that actuator became, so this is the average of the two values above. The step-response comparison barely depends on it."
   output_friction:
     value: 0.01
     unit: N.m
     status: estimate
-    source: "Seal drag of the 6810-2RS output bearing, acting on the link side of the backlash. Guess."
+    source: "Seal drag of the 6810-2RS output bearing, acting on the link side of the backlash. Guess. It only acts while the link moves relative to the gear train (inside the play), so it does not add to the friction of a steady move."
 
 servo:
   ds3218:     # yaw (J1) and wrist (J4)
@@ -230,23 +282,27 @@ servo:
     friction:    {value: 0.005,  unit: N.m,         status: estimate, source: "Guess."}
     mass:        {value: 0.009,  unit: kg,          status: datasheet, source: "SG90 datasheet, 9 g."}
 
-spring:   # shoulder gravity-balance spring, McMaster 9433K504
+spring:   # shoulder gravity-balance spring, McMaster-Carr 9433K504 (302 stainless, hook ends)
   rate:
     value: 415.0
     unit: N/m
     status: datasheet
-    source: "2.37 lbf/in (README_spring.txt, McMaster 9433K504). Not measured on the fitted spring."
+    source: "2.37 lbf/in. Read from the McMaster-Carr catalogue page for 9433K504 on 2026-12-14 (tolerance -0.237 to +0.237 lbf/in, i.e. +-10 %). Same figure as README_spring.txt. Not measured on the fitted spring."
   free_length:
     value: 0.0826
     unit: m
     status: datasheet
-    source: "3.25 in, hook to hook."
+    source: "3.25 in, same catalogue page. Taken as the distance between the two anchor screws when the spring is slack. The catalogue does not say whether the 3.25 in is inside or outside the hooks; the difference (up to about 6 mm with M3 screws in the hooks) would change the pull by up to 2.5 N."
   initial_tension:
     value: 8.9
     unit: N
     status: datasheet
-    source: "2 lbf: force needed before the coils start to open."
-
+    source: "2 lb 'minimum load' on the catalogue page: the force needed before the coils start to open. Tolerance not rated. (Maximum load 11 lb at 7.35 in extended; the arm stays well inside that.)"
+  extra_rate:
+    value: 130.0
+    unit: N/m
+    status: measured
+    source: "UNEXPLAINED extra spring-like pull, added on top of the catalogue rate along the same line. Fitted by fit_arm_logs.py to the shoulder holding-current curve of Dec 14 (12 to 33 deg, elbow folded). With the catalogue spring and the CAD mass estimates the model needed 2 to 3 A more than the real arm at every angle. A total rate of 545 N/m (+31 %) brings it to 0.24 A rms against a measurement scatter of 0.18 A. The other single change that could explain it, a lighter upper arm (x0.77) with the catalogue spring, leaves 0.38 A rms and the wrong slope. +31 % is three times the spring's tolerance, so the spring itself is probably not the whole story: an anchor further from the axis than the CAD says, or an arm lighter than estimated, or both, would look the same in this log. A sweep with the spring unhooked, and weighing the links, would separate them. Set this to 0 to get the plain catalogue spring."
 print:
   petg_density:
     value: 1250.0
@@ -326,4 +382,4 @@ masses:
   tool:
     - {name: tool_adapter_v4,  mass: 0.0071, shape: cylinder, r: 0.018, h: 0.007, axis: x, pos: [0.039, 0.111, 0], status: estimate, source: "CAD volume 7.4 cm3, 77 % filled"}
     - {name: fork_stub,        mass: 0.0071, shape: box, size: [0.039, 0.014, 0.014], pos: [0.058, 0.111, 0], status: estimate, source: "fork_tool_v2 CAD volume 6.1 cm3, 94 % filled"}
-    - {name: fork,             mass: 0.030,  shape: rod, h: 0.200, axis: x, pos: [0.180, 0.111, 0], status: estimate, source: "A table fork fixed to the stub, reaching 280 mm from the wrist axle. Weight is a guess (a steel fork is 30-45 g, a plastic one about 5 g). WEIGH IT."}
+    - {name: fork,             mass: 0.0166, prior_mass: 0.030, shape: rod, h: 0.200, axis: x, pos: [0.180, 0.111, 0], status: measured, source: "Fitted by fit_arm_logs.py to the elbow holding-current curve of Dec 14 (elbow -85 to -45 deg, shoulder at 10 deg, wrist folded): 16.6 +- 1.0 g, taking the elbow readings that day as 5.5 deg high (the elbow read -89.5 at the rest pose, which is nominally -95). If the readings were true instead, the fit gives 9.5 g. It is really a fit of everything past the wrist that was guessed, lumped into the fork. The guess before was 30 g. STILL WORTH WEIGHING."}

@@ -1,0 +1,775 @@
+{
+ "logs": {
+  "friction_sh": "friction_sh_20261214_124141.csv",
+  "friction_el": "friction_el_20261214_124231.csv",
+  "backlash_sh": "backlash_sh_20261214_124552.csv",
+  "backlash_el": "backlash_el_20261214_124654.csv"
+ },
+ "amp_to_joint_Nm": 0.11276,
+ "shoulder_sweep": [
+  {
+   "speed": 3.0,
+   "bin": 12.0,
+   "angle": 11.978,
+   "up": 2.258,
+   "down": 0.551,
+   "n": 32,
+   "friction": 0.854,
+   "hold": 1.404
+  },
+  {
+   "speed": 3.0,
+   "bin": 15.0,
+   "angle": 14.952,
+   "up": 2.932,
+   "down": 1.034,
+   "n": 32,
+   "friction": 0.949,
+   "hold": 1.983
+  },
+  {
+   "speed": 3.0,
+   "bin": 18.0,
+   "angle": 18.0,
+   "up": 3.244,
+   "down": 1.398,
+   "n": 33,
+   "friction": 0.923,
+   "hold": 2.321
+  },
+  {
+   "speed": 3.0,
+   "bin": 21.0,
+   "angle": 21.035,
+   "up": 3.618,
+   "down": 1.778,
+   "n": 32,
+   "friction": 0.92,
+   "hold": 2.698
+  },
+  {
+   "speed": 3.0,
+   "bin": 24.0,
+   "angle": 23.963,
+   "up": 3.729,
+   "down": 1.823,
+   "n": 31,
+   "friction": 0.953,
+   "hold": 2.776
+  },
+  {
+   "speed": 3.0,
+   "bin": 27.0,
+   "angle": 26.95,
+   "up": 4.623,
+   "down": 2.344,
+   "n": 33,
+   "friction": 1.139,
+   "hold": 3.484
+  },
+  {
+   "speed": 3.0,
+   "bin": 30.0,
+   "angle": 30.048,
+   "up": 5.142,
+   "down": 2.712,
+   "n": 33,
+   "friction": 1.215,
+   "hold": 3.927
+  },
+  {
+   "speed": 3.0,
+   "bin": 33.0,
+   "angle": 32.984,
+   "up": 5.078,
+   "down": 3.031,
+   "n": 30,
+   "friction": 1.023,
+   "hold": 4.054
+  },
+  {
+   "speed": 8.0,
+   "bin": 12.0,
+   "angle": 12.025,
+   "up": 1.761,
+   "down": 0.704,
+   "n": 12,
+   "friction": 0.529,
+   "hold": 1.233
+  },
+  {
+   "speed": 8.0,
+   "bin": 15.0,
+   "angle": 14.959,
+   "up": 2.467,
+   "down": 0.923,
+   "n": 12,
+   "friction": 0.772,
+   "hold": 1.695
+  },
+  {
+   "speed": 8.0,
+   "bin": 18.0,
+   "angle": 17.845,
+   "up": 2.957,
+   "down": 1.278,
+   "n": 11,
+   "friction": 0.839,
+   "hold": 2.118
+  },
+  {
+   "speed": 8.0,
+   "bin": 21.0,
+   "angle": 20.858,
+   "up": 3.269,
+   "down": 1.88,
+   "n": 13,
+   "friction": 0.695,
+   "hold": 2.574
+  },
+  {
+   "speed": 8.0,
+   "bin": 24.0,
+   "angle": 24.02,
+   "up": 3.397,
+   "down": 1.988,
+   "n": 12,
+   "friction": 0.704,
+   "hold": 2.693
+  },
+  {
+   "speed": 8.0,
+   "bin": 27.0,
+   "angle": 27.017,
+   "up": 4.374,
+   "down": 2.421,
+   "n": 13,
+   "friction": 0.977,
+   "hold": 3.397
+  },
+  {
+   "speed": 8.0,
+   "bin": 30.0,
+   "angle": 30.078,
+   "up": 4.684,
+   "down": 3.053,
+   "n": 11,
+   "friction": 0.815,
+   "hold": 3.868
+  },
+  {
+   "speed": 8.0,
+   "bin": 33.0,
+   "angle": 33.02,
+   "up": 4.748,
+   "down": 3.486,
+   "n": 12,
+   "friction": 0.631,
+   "hold": 4.117
+  }
+ ],
+ "elbow_sweep": [
+  {
+   "speed": 3.0,
+   "bin": -82.0,
+   "angle": -82.032,
+   "up": 1.045,
+   "down": 0.314,
+   "n": 43,
+   "friction": 0.365,
+   "hold": 0.68
+  },
+  {
+   "speed": 3.0,
+   "bin": -78.0,
+   "angle": -78.022,
+   "up": 1.464,
+   "down": 0.715,
+   "n": 43,
+   "friction": 0.374,
+   "hold": 1.089
+  },
+  {
+   "speed": 3.0,
+   "bin": -74.0,
+   "angle": -74.06,
+   "up": 1.368,
+   "down": 0.719,
+   "n": 42,
+   "friction": 0.324,
+   "hold": 1.044
+  },
+  {
+   "speed": 3.0,
+   "bin": -70.0,
+   "angle": -70.033,
+   "up": 1.477,
+   "down": 0.707,
+   "n": 44,
+   "friction": 0.385,
+   "hold": 1.092
+  },
+  {
+   "speed": 3.0,
+   "bin": -66.0,
+   "angle": -66.02,
+   "up": 1.752,
+   "down": 0.985,
+   "n": 42,
+   "friction": 0.384,
+   "hold": 1.368
+  },
+  {
+   "speed": 3.0,
+   "bin": -62.0,
+   "angle": -61.998,
+   "up": 1.773,
+   "down": 0.93,
+   "n": 44,
+   "friction": 0.421,
+   "hold": 1.351
+  },
+  {
+   "speed": 3.0,
+   "bin": -58.0,
+   "angle": -58.039,
+   "up": 2.22,
+   "down": 1.203,
+   "n": 41,
+   "friction": 0.508,
+   "hold": 1.712
+  },
+  {
+   "speed": 3.0,
+   "bin": -54.0,
+   "angle": -54.01,
+   "up": 2.17,
+   "down": 1.158,
+   "n": 45,
+   "friction": 0.506,
+   "hold": 1.664
+  },
+  {
+   "speed": 3.0,
+   "bin": -50.0,
+   "angle": -49.962,
+   "up": 2.14,
+   "down": 1.147,
+   "n": 42,
+   "friction": 0.497,
+   "hold": 1.643
+  },
+  {
+   "speed": 8.0,
+   "bin": -82.0,
+   "angle": -81.952,
+   "up": 0.841,
+   "down": 0.42,
+   "n": 15,
+   "friction": 0.21,
+   "hold": 0.631
+  },
+  {
+   "speed": 8.0,
+   "bin": -78.0,
+   "angle": -78.121,
+   "up": 1.208,
+   "down": 0.728,
+   "n": 16,
+   "friction": 0.24,
+   "hold": 0.968
+  },
+  {
+   "speed": 8.0,
+   "bin": -74.0,
+   "angle": -73.966,
+   "up": 1.272,
+   "down": 0.665,
+   "n": 17,
+   "friction": 0.304,
+   "hold": 0.969
+  },
+  {
+   "speed": 8.0,
+   "bin": -70.0,
+   "angle": -69.997,
+   "up": 1.62,
+   "down": 0.591,
+   "n": 15,
+   "friction": 0.515,
+   "hold": 1.105
+  },
+  {
+   "speed": 8.0,
+   "bin": -66.0,
+   "angle": -66.025,
+   "up": 1.695,
+   "down": 1.014,
+   "n": 17,
+   "friction": 0.34,
+   "hold": 1.355
+  },
+  {
+   "speed": 8.0,
+   "bin": -62.0,
+   "angle": -62.003,
+   "up": 1.634,
+   "down": 0.993,
+   "n": 15,
+   "friction": 0.321,
+   "hold": 1.313
+  },
+  {
+   "speed": 8.0,
+   "bin": -58.0,
+   "angle": -58.025,
+   "up": 2.009,
+   "down": 1.214,
+   "n": 17,
+   "friction": 0.397,
+   "hold": 1.611
+  },
+  {
+   "speed": 8.0,
+   "bin": -54.0,
+   "angle": -53.942,
+   "up": 2.107,
+   "down": 1.301,
+   "n": 16,
+   "friction": 0.403,
+   "hold": 1.704
+  },
+  {
+   "speed": 8.0,
+   "bin": -50.0,
+   "angle": -49.924,
+   "up": 2.177,
+   "down": 1.204,
+   "n": 16,
+   "friction": 0.486,
+   "hold": 1.69
+  }
+ ],
+ "friction": {
+  "shoulder": {
+   "by_speed_A": {
+    "3 deg/s": 0.997,
+    "8 deg/s": 0.745
+   },
+   "mean_A": 0.871,
+   "mean_Nm": 0.0982,
+   "vs_load": {
+    "at_zero_load_A": 0.646,
+    "at_zero_load_se_A": 0.134,
+    "slope_A_per_A": 0.081,
+    "slope_se": 0.046,
+    "slope_over_se": 1.8,
+    "scatter_rms_A": 0.158,
+    "load_range_A": [
+     1.23,
+     4.12
+    ],
+    "at_zero_load_Nm": 0.0728,
+    "slope_by_speed": {
+     "3 deg/s": [
+      0.107,
+      0.03
+     ],
+     "8 deg/s": [
+      0.044,
+      0.052
+     ]
+    }
+   }
+  },
+  "elbow": {
+   "by_speed_A": {
+    "3 deg/s": 0.418,
+    "8 deg/s": 0.357
+   },
+   "mean_A": 0.388,
+   "mean_Nm": 0.0437,
+   "vs_load": {
+    "at_zero_load_A": 0.154,
+    "at_zero_load_se_A": 0.061,
+    "slope_A_per_A": 0.183,
+    "slope_se": 0.046,
+    "slope_over_se": 4.0,
+    "scatter_rms_A": 0.062,
+    "load_range_A": [
+     0.63,
+     1.71
+    ],
+    "at_zero_load_Nm": 0.0174,
+    "slope_by_speed": {
+     "3 deg/s": [
+      0.173,
+      0.036
+     ],
+     "8 deg/s": [
+      0.184,
+      0.078
+     ]
+    }
+   }
+  }
+ },
+ "play": {
+  "shoulder": {
+   "up1": {
+    "flat_from_deg": 0.28,
+    "flat_to_deg": 1.24,
+    "flat_width_deg": 0.95,
+    "both_flanks_seen": true,
+    "flat_current_A": 0.21,
+    "fit_rms_A": 0.09
+   },
+   "down": {
+    "flat_from_deg": 1.22,
+    "flat_to_deg": 1.83,
+    "flat_width_deg": 0.61,
+    "both_flanks_seen": true,
+    "flat_current_A": -0.09,
+    "fit_rms_A": 0.09
+   },
+   "up2": {
+    "flat_from_deg": 0.3,
+    "flat_to_deg": 0.47,
+    "flat_width_deg": 0.17,
+    "both_flanks_seen": false,
+    "flat_current_A": -0.85,
+    "fit_rms_A": 0.15
+   },
+   "widths_with_both_flanks_deg": [
+    0.95,
+    0.61
+   ]
+  },
+  "elbow": {
+   "up1": {
+    "flat_from_deg": 0.26,
+    "flat_to_deg": 0.36,
+    "flat_width_deg": 0.1,
+    "both_flanks_seen": false,
+    "flat_current_A": -0.19,
+    "fit_rms_A": 0.12
+   },
+   "down": {
+    "flat_from_deg": -0.13,
+    "flat_to_deg": 0.44,
+    "flat_width_deg": 0.57,
+    "both_flanks_seen": true,
+    "flat_current_A": 0.22,
+    "fit_rms_A": 0.09
+   },
+   "up2": {
+    "flat_from_deg": -0.04,
+    "flat_to_deg": 0.27,
+    "flat_width_deg": 0.3,
+    "both_flanks_seen": true,
+    "flat_current_A": 0.03,
+    "fit_rms_A": 0.14
+   },
+   "widths_with_both_flanks_deg": [
+    0.57,
+    0.3
+   ]
+  }
+ },
+ "scatter_about_a_straight_line": {
+  "shoulder": {
+   "rms_A": 0.18,
+   "slope_A_per_deg": 0.132
+  },
+  "elbow": {
+   "rms_A": 0.1,
+   "slope_A_per_deg": 0.0313
+  }
+ },
+ "elbow_fit": {
+  "fork_only": {
+   "fork_g": 16.6,
+   "se_g": 1.0,
+   "rms_A": 0.101
+  },
+  "forearm_and_fork": {
+   "forearm_scale": 1.15,
+   "se": 0.13,
+   "fork_g": 12.3,
+   "fork_se_g": 3.8,
+   "rms_A": 0.098
+  },
+  "fork_only_readings_true": {
+   "fork_g": 9.5,
+   "se_g": 1.1,
+   "rms_A": 0.112
+  }
+ },
+ "shoulder_fit": {
+  "A_upper_arm_scale": 0.773,
+  "B_total_rate_N_per_m": 545.0,
+  "B_extra_rate_N_per_m": 130.0,
+  "catalogue_rate_N_per_m": 415.0
+ },
+ "gravity_fits": {
+  "before: CAD masses, 30 g fork guess, catalogue spring": {
+   "upper_arm_mass_scale": 1.0,
+   "forearm_mass_scale": 1.0,
+   "fork_mass_g": 30.0,
+   "spring_rate_N_per_m": 415.0,
+   "spring_free_length_mm": 82.6,
+   "spring_initial_tension_N": 8.9,
+   "shoulder_rms_A": 2.3,
+   "elbow_rms_A": 0.3,
+   "shoulder_worst_A": 3.13,
+   "elbow_worst_A": 0.44
+  },
+  "now: as in the parameters file": {
+   "upper_arm_mass_scale": 1.0,
+   "forearm_mass_scale": 1.0,
+   "fork_mass_g": 16.6,
+   "spring_rate_N_per_m": 545.0,
+   "spring_free_length_mm": 82.6,
+   "spring_initial_tension_N": 8.9,
+   "shoulder_rms_A": 0.24,
+   "elbow_rms_A": 0.1,
+   "shoulder_worst_A": 0.52,
+   "elbow_worst_A": 0.16
+  },
+  "A: catalogue spring, upper-arm mass scaled": {
+   "upper_arm_mass_scale": 0.773,
+   "forearm_mass_scale": 1.0,
+   "fork_mass_g": 16.6,
+   "spring_rate_N_per_m": 415.0,
+   "spring_free_length_mm": 82.6,
+   "spring_initial_tension_N": 8.9,
+   "shoulder_rms_A": 0.38,
+   "elbow_rms_A": 0.1,
+   "shoulder_worst_A": 0.77,
+   "elbow_worst_A": 0.17
+  },
+  "B: CAD masses, spring pull free (rate)   <- used": {
+   "upper_arm_mass_scale": 1.0,
+   "forearm_mass_scale": 1.0,
+   "fork_mass_g": 16.6,
+   "spring_rate_N_per_m": 545.0,
+   "spring_free_length_mm": 82.6,
+   "spring_initial_tension_N": 8.9,
+   "shoulder_rms_A": 0.24,
+   "elbow_rms_A": 0.1,
+   "shoulder_worst_A": 0.52,
+   "elbow_worst_A": 0.17
+  },
+  "C: both free": {
+   "upper_arm_mass_scale": 1.194,
+   "forearm_mass_scale": 1.0,
+   "fork_mass_g": 16.6,
+   "spring_rate_N_per_m": 653.6,
+   "spring_free_length_mm": 82.6,
+   "spring_initial_tension_N": 8.9,
+   "shoulder_rms_A": 0.18,
+   "elbow_rms_A": 0.1,
+   "shoulder_worst_A": 0.35,
+   "elbow_worst_A": 0.17
+  }
+ },
+ "elbow_offset_assumed_deg": -5.5,
+ "holding_current_by_angle": {
+  "shoulder": [
+   {
+    "angle": 11.55,
+    "measured": 1.36,
+    "before": 4.19,
+    "now": 1.52,
+    "miss_before": 2.83,
+    "miss_now": 0.15
+   },
+   {
+    "angle": 13.61,
+    "measured": 1.37,
+    "before": 4.37,
+    "now": 1.75,
+    "miss_before": 3.0,
+    "miss_now": 0.38
+   },
+   {
+    "angle": 15.45,
+    "measured": 2.01,
+    "before": 4.52,
+    "now": 1.97,
+    "miss_before": 2.51,
+    "miss_now": -0.04
+   },
+   {
+    "angle": 17.53,
+    "measured": 2.2,
+    "before": 4.69,
+    "now": 2.21,
+    "miss_before": 2.49,
+    "miss_now": 0.01
+   },
+   {
+    "angle": 19.66,
+    "measured": 2.46,
+    "before": 4.85,
+    "now": 2.45,
+    "miss_before": 2.39,
+    "miss_now": -0.01
+   },
+   {
+    "angle": 21.46,
+    "measured": 2.66,
+    "before": 4.99,
+    "now": 2.66,
+    "miss_before": 2.32,
+    "miss_now": -0.01
+   },
+   {
+    "angle": 23.52,
+    "measured": 2.68,
+    "before": 5.14,
+    "now": 2.89,
+    "miss_before": 2.45,
+    "miss_now": 0.2
+   },
+   {
+    "angle": 25.46,
+    "measured": 2.99,
+    "before": 5.27,
+    "now": 3.1,
+    "miss_before": 2.28,
+    "miss_now": 0.11
+   },
+   {
+    "angle": 27.52,
+    "measured": 3.59,
+    "before": 5.4,
+    "now": 3.32,
+    "miss_before": 1.81,
+    "miss_now": -0.27
+   },
+   {
+    "angle": 29.55,
+    "measured": 3.74,
+    "before": 5.53,
+    "now": 3.53,
+    "miss_before": 1.79,
+    "miss_now": -0.21
+   },
+   {
+    "angle": 31.48,
+    "measured": 4.21,
+    "before": 5.63,
+    "now": 3.72,
+    "miss_before": 1.43,
+    "miss_now": -0.49
+   },
+   {
+    "angle": 33.48,
+    "measured": 4.0,
+    "before": 5.74,
+    "now": 3.91,
+    "miss_before": 1.73,
+    "miss_now": -0.1
+   }
+  ],
+  "elbow": [
+   {
+    "angle": -82.51,
+    "measured": 0.66,
+    "before": 1.02,
+    "now": 0.77,
+    "miss_before": 0.36,
+    "miss_now": 0.11
+   },
+   {
+    "angle": -79.52,
+    "measured": 0.86,
+    "before": 1.13,
+    "now": 0.87,
+    "miss_before": 0.27,
+    "miss_now": 0.01
+   },
+   {
+    "angle": -76.44,
+    "measured": 1.07,
+    "before": 1.24,
+    "now": 0.98,
+    "miss_before": 0.17,
+    "miss_now": -0.09
+   },
+   {
+    "angle": -73.44,
+    "measured": 1.0,
+    "before": 1.34,
+    "now": 1.07,
+    "miss_before": 0.34,
+    "miss_now": 0.07
+   },
+   {
+    "angle": -70.43,
+    "measured": 1.04,
+    "before": 1.44,
+    "now": 1.17,
+    "miss_before": 0.4,
+    "miss_now": 0.12
+   },
+   {
+    "angle": -67.42,
+    "measured": 1.4,
+    "before": 1.54,
+    "now": 1.26,
+    "miss_before": 0.14,
+    "miss_now": -0.14
+   },
+   {
+    "angle": -64.44,
+    "measured": 1.29,
+    "before": 1.63,
+    "now": 1.35,
+    "miss_before": 0.34,
+    "miss_now": 0.06
+   },
+   {
+    "angle": -61.48,
+    "measured": 1.33,
+    "before": 1.72,
+    "now": 1.43,
+    "miss_before": 0.39,
+    "miss_now": 0.1
+   },
+   {
+    "angle": -58.52,
+    "measured": 1.62,
+    "before": 1.8,
+    "now": 1.51,
+    "miss_before": 0.18,
+    "miss_now": -0.11
+   },
+   {
+    "angle": -55.55,
+    "measured": 1.72,
+    "before": 1.88,
+    "now": 1.58,
+    "miss_before": 0.16,
+    "miss_now": -0.13
+   },
+   {
+    "angle": -52.56,
+    "measured": 1.66,
+    "before": 1.95,
+    "now": 1.65,
+    "miss_before": 0.29,
+    "miss_now": -0.01
+   },
+   {
+    "angle": -49.5,
+    "measured": 1.68,
+    "before": 2.02,
+    "now": 1.72,
+    "miss_before": 0.33,
+    "miss_now": 0.04
+   }
+  ]
+ }
+}

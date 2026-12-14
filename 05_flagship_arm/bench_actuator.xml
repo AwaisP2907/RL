@@ -8,7 +8,7 @@
              solreffriction="0.0005 1" solimpfriction="0.995 0.9995 0.001"/>
       <inertial pos="0 0 0" mass="1e-5" diaginertia="1e-8 1e-8 1e-8"/>
       <body name="output">
-        <joint name="backlash" type="hinge" axis="0 -1 0" range="-0.005236 0.005236" limited="true"
+        <joint name="backlash" type="hinge" axis="0 -1 0" range="-0.005454 0.005454" limited="true"
                frictionloss="0.01" damping="0.02" solreflimit="0.0005 1" solimplimit="0.95 0.99 0.0005"/>
         <inertial pos="0 0 0" mass="0.1339" diaginertia="9.863700e-05 9.863700e-05 9.863700e-05"/>
       </body>

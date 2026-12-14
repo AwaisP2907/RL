@@ -1,0 +1,109 @@
+{
+  "measured_A": {
+    "20": 2.8,
+    "75": 8.0
+  },
+  "current_limit_A": 8.0,
+  "model_A": {
+    "elbow -95, shoulder 5": {
+      "current_A": 3.06,
+      "gravity_Nm": 1.592,
+      "spring_Nm": 1.247
+    },
+    "elbow -95, shoulder 20": {
+      "current_A": 4.49,
+      "gravity_Nm": 1.586,
+      "spring_Nm": 1.08
+    },
+    "elbow -95, shoulder 40": {
+      "current_A": 5.86,
+      "gravity_Nm": 1.411,
+      "spring_Nm": 0.75
+    },
+    "elbow -95, shoulder 60": {
+      "current_A": 5.93,
+      "gravity_Nm": 1.065,
+      "spring_Nm": 0.396
+    },
+    "elbow -95, shoulder 75": {
+      "current_A": 4.81,
+      "gravity_Nm": 0.719,
+      "spring_Nm": 0.176
+    },
+    "elbow -60, shoulder 5": {
+      "current_A": 4.7,
+      "gravity_Nm": 1.777,
+      "spring_Nm": 1.247
+    },
+    "elbow -60, shoulder 20": {
+      "current_A": 5.94,
+      "gravity_Nm": 1.749,
+      "spring_Nm": 1.08
+    },
+    "elbow -60, shoulder 40": {
+      "current_A": 6.9,
+      "gravity_Nm": 1.528,
+      "spring_Nm": 0.75
+    },
+    "elbow -60, shoulder 60": {
+      "current_A": 6.44,
+      "gravity_Nm": 1.123,
+      "spring_Nm": 0.396
+    },
+    "elbow -60, shoulder 75": {
+      "current_A": 4.89,
+      "gravity_Nm": 0.727,
+      "spring_Nm": 0.176
+    },
+    "elbow -30, shoulder 5": {
+      "current_A": 5.65,
+      "gravity_Nm": 1.884,
+      "spring_Nm": 1.247
+    },
+    "elbow -30, shoulder 20": {
+      "current_A": 6.56,
+      "gravity_Nm": 1.82,
+      "spring_Nm": 1.08
+    },
+    "elbow -30, shoulder 40": {
+      "current_A": 7.03,
+      "gravity_Nm": 1.543,
+      "spring_Nm": 0.75
+    },
+    "elbow -30, shoulder 60": {
+      "current_A": 6.06,
+      "gravity_Nm": 1.08,
+      "spring_Nm": 0.396
+    },
+    "elbow -30, shoulder 75": {
+      "current_A": 4.14,
+      "gravity_Nm": 0.643,
+      "spring_Nm": 0.176
+    },
+    "elbow 0, shoulder 5": {
+      "current_A": 5.9,
+      "gravity_Nm": 1.913,
+      "spring_Nm": 1.247
+    },
+    "elbow 0, shoulder 20": {
+      "current_A": 6.43,
+      "gravity_Nm": 1.805,
+      "spring_Nm": 1.08
+    },
+    "elbow 0, shoulder 40": {
+      "current_A": 6.4,
+      "gravity_Nm": 1.472,
+      "spring_Nm": 0.75
+    },
+    "elbow 0, shoulder 60": {
+      "current_A": 5.01,
+      "gravity_Nm": 0.962,
+      "spring_Nm": 0.396
+    },
+    "elbow 0, shoulder 75": {
+      "current_A": 2.86,
+      "gravity_Nm": 0.499,
+      "spring_Nm": 0.176
+    }
+  }
+}

@@ -33,7 +33,7 @@
  "inertia": {
   "rotor_inertia_kgm2": 6.5000000000000004e-06,
   "log_delay_s": 0.0005000000000000039,
-  "rms_deg": 0.08571195042228982,
+  "rms_deg": 0.08681396581565623,
   "inertia_range_within_10pct_kgm2": [
    6e-06,
    1.0000000000000003e-05
@@ -53,20 +53,20 @@
   "fit log: pos_gain 180": {
    "log": "tune_pos_180.csv",
    "window_s": 0.04,
-   "rms_deg_first_guess": 0.9682019900470932,
-   "rms_deg_fitted": 0.08571195042228982
+   "rms_deg_first_guess": 0.9675380507890936,
+   "rms_deg_fitted": 0.08681396581565623
   },
   "held-out log: pos_gain 20": {
    "log": "tune_pos_20.csv",
    "window_s": 0.6,
-   "rms_deg_first_guess": 0.32157411574879546,
-   "rms_deg_fitted": 0.24542069459926127
+   "rms_deg_first_guess": 0.3215726043485859,
+   "rms_deg_fitted": 0.24541260698188483
   },
   "held-out log: pos_gain 65": {
    "log": "tune_pos_65.csv",
    "window_s": 0.3,
-   "rms_deg_first_guess": 0.24711148626289028,
-   "rms_deg_fitted": 0.14990311251194285
+   "rms_deg_first_guess": 0.24709685515657678,
+   "rms_deg_fitted": 0.14993256452432566
   }
  },
  "note": "Bench actuator #1 (shoulder), gearbox attached, no arm load, Nov 29 2026 logs."

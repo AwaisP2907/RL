@@ -1,0 +1,147 @@
+{
+  "what": "Policies trained on the first model, scored on the updated model, nominal arm, 200 held-out reaches.",
+  "v1_cad_estimates/ppo_dr_s0": {
+    "success_rate": 0.975,
+    "success_rate_5mm": 0.975,
+    "success_rate_20mm": 0.98,
+    "final_error_mm": {
+      "mean": 1.9955394045973662,
+      "median": 1.385927142109722,
+      "p95": 2.4692110135219973,
+      "max": 31.436778604984283
+    },
+    "final_tilt_deg": {
+      "mean": 1.2586847297823989,
+      "max": 18.07172393798828
+    },
+    "still_wobbling": {
+      "reaches_over_2mm": 0,
+      "worst_mm": 0.7380589377135038
+    },
+    "time_to_reach_s": {
+      "median": 3.5500000000000003,
+      "mean": 3.518205128205128,
+      "n": 195
+    }
+  },
+  "v1_cad_estimates/ppo_dr_s1": {
+    "success_rate": 0.975,
+    "success_rate_5mm": 0.975,
+    "success_rate_20mm": 0.975,
+    "final_error_mm": {
+      "mean": 2.089442697033519,
+      "median": 1.5151347033679485,
+      "p95": 3.117752156686037,
+      "max": 28.87287735939026
+    },
+    "final_tilt_deg": {
+      "mean": 1.2553052738029509,
+      "max": 17.378314971923828
+    },
+    "still_wobbling": {
+      "reaches_over_2mm": 0,
+      "worst_mm": 0.4684445448219776
+    },
+    "time_to_reach_s": {
+      "median": 3.6,
+      "mean": 3.524102564102564,
+      "n": 195
+    }
+  },
+  "v1_cad_estimates/ppo_dr_s2": {
+    "success_rate": 0.98,
+    "success_rate_5mm": 0.98,
+    "success_rate_20mm": 0.985,
+    "final_error_mm": {
+      "mean": 1.5660197120450903,
+      "median": 1.0774563997983932,
+      "p95": 2.32119048014283,
+      "max": 25.966709479689598
+    },
+    "final_tilt_deg": {
+      "mean": 1.3789898247458041,
+      "max": 20.543943405151367
+    },
+    "still_wobbling": {
+      "reaches_over_2mm": 0,
+      "worst_mm": 0.8562338771298528
+    },
+    "time_to_reach_s": {
+      "median": 3.575,
+      "mean": 3.499234693877551,
+      "n": 196
+    }
+  },
+  "v1_cad_estimates/ppo_nominal_s0": {
+    "success_rate": 0.99,
+    "success_rate_5mm": 0.985,
+    "success_rate_20mm": 0.99,
+    "final_error_mm": {
+      "mean": 1.5411355412652483,
+      "median": 1.33360899053514,
+      "p95": 2.711524174083023,
+      "max": 16.193566843867302
+    },
+    "final_tilt_deg": {
+      "mean": 0.6169590641697869,
+      "max": 22.141582489013672
+    },
+    "still_wobbling": {
+      "reaches_over_2mm": 0,
+      "worst_mm": 0.6015596445649862
+    },
+    "time_to_reach_s": {
+      "median": 3.35,
+      "mean": 3.5282828282828285,
+      "n": 198
+    }
+  },
+  "v1_cad_estimates/ppo_nominal_s1": {
+    "success_rate": 0.975,
+    "success_rate_5mm": 0.975,
+    "success_rate_20mm": 0.98,
+    "final_error_mm": {
+      "mean": 1.7994179396191612,
+      "median": 1.3089748099446297,
+      "p95": 2.3890170850791033,
+      "max": 29.12277542054653
+    },
+    "final_tilt_deg": {
+      "mean": 1.3062082574749365,
+      "max": 21.727401733398438
+    },
+    "still_wobbling": {
+      "reaches_over_2mm": 0,
+      "worst_mm": 0.8897801162675023
+    },
+    "time_to_reach_s": {
+      "median": 3.4000000000000004,
+      "mean": 3.4074358974358976,
+      "n": 195
+    }
+  },
+  "v1_cad_estimates/ppo_nominal_s2": {
+    "success_rate": 0.975,
+    "success_rate_5mm": 0.975,
+    "success_rate_20mm": 0.975,
+    "final_error_mm": {
+      "mean": 2.4532274952798616,
+      "median": 1.8509026267565787,
+      "p95": 3.577683889307078,
+      "max": 34.82285887002945
+    },
+    "final_tilt_deg": {
+      "mean": 1.2880532859649976,
+      "max": 16.40104103088379
+    },
+    "still_wobbling": {
+      "reaches_over_2mm": 0,
+      "worst_mm": 0.8034619968384504
+    },
+    "time_to_reach_s": {
+      "median": 3.3000000000000003,
+      "mean": 3.484102564102564,
+      "n": 195
+    }
+  }
+}

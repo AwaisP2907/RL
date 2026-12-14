@@ -47,11 +47,11 @@
     <default class="visual"><geom contype="0" conaffinity="0" group="1" mass="0"/></default>
     <default class="collision"><geom contype="1" conaffinity="0" group="3" mass="0" rgba="1 0 0 0.3"/></default>
     <default class="drive">   <!-- shoulder / elbow, motor side: what the encoder reads -->
-      <joint type="hinge" axis="0 -1 0" armature="1.566388e-04" frictionloss="0.0582" damping="0.0"
+      <joint type="hinge" axis="0 -1 0" armature="1.566388e-04" damping="0.0"
              solreffriction="0.002 1" solimpfriction="0.995 0.9995 0.001"/>
     </default>
     <default class="backlash">   <!-- free play between the gear train and the link -->
-      <joint type="hinge" axis="0 -1 0" range="-0.005236 0.005236" frictionloss="0.01" damping="0.02"
+      <joint type="hinge" axis="0 -1 0" frictionloss="0.01" damping="0.02"
              solreflimit="0.002 1" solimplimit="0.95 0.99 0.0005"/>
     </default>
   </default>
@@ -83,10 +83,10 @@
       <site name="spring_tower" pos="0 0.07 0.0511" size="0.004" rgba="0.3 0.3 0.3 1"/>
 
       <body name="shoulder_rotor" pos="0 0 0.1791">
-        <joint name="shoulder" class="drive" range="-0.8727 4.0143"/>   <!-- CAD clears -50..230 deg; the firmware limits are applied to the commands -->
+        <joint name="shoulder" class="drive" frictionloss="0.07280" range="-0.8727 4.0143"/>   <!-- CAD clears -50..230 deg; the firmware limits are applied to the commands -->
         <inertial pos="0 0 0" mass="1e-5" diaginertia="1e-8 1e-8 1e-8"/>
         <body name="upper_arm">
-          <joint name="shoulder_backlash" class="backlash"/>
+          <joint name="shoulder_backlash" class="backlash" range="-0.006981 0.006981"/>
           <inertial pos="0.142815 0.016834 -0.000346" mass="0.692000" fullinertia="8.93683093e-04 6.11562996e-03 6.19023431e-03 4.09693151e-04 1.32254824e-05 -1.21251402e-05"/>
           <geom type="mesh" mesh="upper_arm_v10" material="orange" class="visual" />
           <geom type="mesh" mesh="J2_flange" material="grey" class="visual" />
@@ -99,10 +99,10 @@
           <site name="spring_arm" pos="-0.044 0.07 0" size="0.004" rgba="0.3 0.3 0.3 1"/>
 
           <body name="elbow_rotor" pos="0.2 0 0">
-            <joint name="elbow" class="drive" range="-2.2689 2.2689"/>   <!-- CAD clears +-130 deg -->
+            <joint name="elbow" class="drive" frictionloss="0.01740" range="-2.2689 2.2689"/>   <!-- CAD clears +-130 deg -->
             <inertial pos="0 0 0" mass="1e-5" diaginertia="1e-8 1e-8 1e-8"/>
             <body name="forearm">
-              <joint name="elbow_backlash" class="backlash"/>
+              <joint name="elbow_backlash" class="backlash" range="-0.003927 0.003927"/>
               <inertial pos="0.055981 0.051258 0.000000" mass="0.251500" fullinertia="2.07558099e-04 1.56931867e-03 1.64028612e-03 -3.47151293e-04 -3.19315307e-10 -4.80973521e-11"/>
               <geom type="mesh" mesh="forearm_v6" material="orange" class="visual" />
               <geom type="mesh" mesh="J3_flange" material="grey" class="visual" />
@@ -120,7 +120,7 @@
                 <body name="tool">
                   <joint name="tool" type="hinge" axis="1 0 0" pos="0 0.111 0" range="-1.57080 1.57080"
                          armature="5e-05" frictionloss="0.005"/>
-                  <inertial pos="0.137753 0.111000 0.000000" mass="0.044200" fullinertia="1.38213333e-06 2.69564395e-04 2.69564395e-04 0.00000000e+00 0.00000000e+00 0.00000000e+00"/>
+                  <inertial pos="0.119373 0.111000 0.000000" mass="0.030800" fullinertia="1.38213333e-06 1.90576723e-04 1.90576723e-04 0.00000000e+00 0.00000000e+00 0.00000000e+00"/>
                   <geom type="mesh" mesh="tool_adapter_v4" material="orange" class="visual" pos="0 0.0595 0" quat="0.70710678 -0.70710678 0 0"/>
                   <geom type="mesh" mesh="fork_tool_v2" material="orange" class="visual" pos="0 0.0595 0" quat="0.70710678 -0.70710678 0 0"/>
                   <geom type="box" class="visual" material="steel" pos="0.1450 0.111 0" size="0.0700 0.0045 0.001"/>
@@ -146,7 +146,7 @@
   </worldbody>
 
   <tendon>
-    <spatial name="spring" stiffness="415.0" springlength="0.06115" width="0.0075" rgba="0.72 0.73 0.75 1">
+    <spatial name="spring" stiffness="545.0" springlength="0.06627" width="0.0075" rgba="0.72 0.73 0.75 1">
       <site site="spring_tower"/>
       <site site="spring_arm"/>
     </spatial>

@@ -69,6 +69,13 @@ class ArmSim:
             )
             for j in ("shoulder", "elbow")
         }
+        # friction of the two drive joints grows with the load they hold (measured Dec 14):
+        # friction = base + coefficient x |holding torque|, held flat outside the measured loads
+        F = self.P["actuator"]["friction_on_arm"]
+        self.fric = {j: (F[j]["base"]["value"], F[j]["load_coefficient"]["value"], *F[j]["load_range"]["value"])
+                     for j in ("shoulder", "elbow")}
+        self._iq_sum = np.zeros(2)
+        self.iq_mean = {"shoulder": 0.0, "elbow": 0.0}
         self.target = np.zeros(5)     # where the controller wants each joint (rad)
         self.cmd = np.zeros(5)        # the firmware's slewed setpoint (rad)
 
@@ -95,6 +102,21 @@ class ArmSim:
         mujoco.mj_setConst(m, self.data)
         self.mass_scale, self.friction_scale = mass_scale, friction_scale
 
+    def holding_torque(self, joint):
+        """Torque this joint must supply to hold the arm still where it is now: gravity minus spring (N.m)."""
+        v = self.vadr[joint]
+        return float(self.data.qfrc_bias[v] - self.data.qfrc_passive[v])
+
+    def friction_at(self, joint, load):
+        """Total friction (N.m) of a drive joint while it holds `load` N.m, at the current friction scale."""
+        base, coef, lo, hi = self.fric[joint]
+        return self.friction_scale * (base + coef * min(max(abs(load), lo), hi))
+
+    def _update_friction(self):
+        """Set each drive joint's friction for the load it is carrying right now."""
+        for j in ("shoulder", "elbow"):
+            self.model.dof_frictionloss[self.vadr[j]] = self.friction_at(j, self.holding_torque(j))
+
     # ---------------------------------------------------------------- stepping
     def reset(self, q, settle=0.4):
         """Put the arm at joint angles q = [yaw, shoulder, elbow, wrist, (tool)] and let it settle."""
@@ -111,14 +133,14 @@ class ArmSim:
         # Start as if the arm had been holding this pose for a while: each drive's
         # integrator already carries the holding torque, and each gear train is already
         # resting against the side of its backlash that the load pushes it to.
-        half_bl = self.model.jnt_range[self.model.joint("shoulder_backlash").id][1]
         for j, ax in self.axes.items():
-            hold = d.qfrc_bias[self.vadr[j]] - d.qfrc_passive[self.vadr[j]]
-            hold = float(np.clip(hold, -self.D["tau_max"], self.D["tau_max"]))
+            half_bl = self.model.jnt_range[self.model.joint(j + "_backlash").id][1]
+            hold = float(np.clip(self.holding_torque(j), -self.D["tau_max"], self.D["tau_max"]))
             ax.reset(iq=hold / (ax.kt * ax.N * ax.eff))
             d.qpos[self.bl_qadr[j]] = -np.sign(hold) * half_bl
             d.qpos[self.qadr[j]] += np.sign(hold) * half_bl      # keep the link itself where it was asked to be
         mujoco.mj_forward(self.model, d)
+        self._update_friction()
         self.cmd[1] = self.target[1] = d.qpos[self.qadr["shoulder"]]
         self.cmd[2] = self.target[2] = d.qpos[self.qadr["elbow"]]
         for _ in range(int(round(settle / self.fw_dt))):
@@ -132,6 +154,7 @@ class ArmSim:
 
     def _firmware_tick(self):
         d = self.data
+        self._update_friction()
         for i in range(5):
             self.cmd[i] = slew(self.cmd[i], self.target[i], self.speed[i], self.fw_dt)
         d.ctrl[self.aid["yaw"]] = self.cmd[0]
@@ -146,11 +169,18 @@ class ArmSim:
             d.ctrl[a_s] = sh.update(c_s, d.qpos[qs], d.qvel[vs])
             d.ctrl[a_e] = el.update(c_e, d.qpos[qe], d.qvel[ve])
             mujoco.mj_step(self.model, d)
+            self._iq_sum[0] += sh.iq
+            self._iq_sum[1] += el.iq
 
     def step(self):
         """Advance one controller period (50 ms)."""
+        self._iq_sum[:] = 0.0
         for _ in range(self.n_fw):
             self._firmware_tick()
+        # Average motor current over the period. The setpoint arrives in 10 ms stair-steps, so
+        # the current ripples inside every step; a single sample would depend on where in the
+        # ripple it was taken.
+        self.iq_mean = dict(zip(("shoulder", "elbow"), self._iq_sum / (self.n_fw * self.n_phys)))
 
     # --------------------------------------------------------------- read-outs
     def tip(self):
