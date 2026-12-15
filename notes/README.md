@@ -63,3 +63,11 @@ Personal study notes, derivations, and references.
 - Broke: settling_time returned index not time (fixed: t[idx]); test block was inside the function after return.
 - Learned: final angle set only by Kp (sag: Kp=10→14.4°, Kp=100→1.9°); Kd only shapes the transient. ζ≥0.9 → ≤1% OS; ζ<0.5 rings. Best: Kp=100, Kd=10 (OS 0.5%, ts 0.24 s). Too much Kd = sluggish (ζ=2.7 → 2.6 s). Kd=0.5 runs unsettled at 5 s → metrics rough.
 - Next: RL theory (return, policy, value/advantage, PPO) → PPO on Pendulum-v1.
+
+## 2026-12-14 (cont.)
+- Did: 04_rl_basics/train_ppo_pendulum.py (SB3 PPO, RL Zoo-style settings, 1 env, 200k steps, 3 seeds) + eval_ppo_pendulum.py (deterministic, 20 fixed starts). Running lr 3e-4 comparison.
+- Result (lr 1e-3): all 3 seeds learn swing-up (−1250 → ~−300 by ~45k). Eval: seed0 −300±177, seed1 −271±130, seed2 −387±396 (fails 2/20 starts at −1494; others never fail). Returns cluster in ~−130 steps = number of pump swings needed.
+- Broke: eval reset env inside the step loop → would reset every step + infinite loop (TimeLimit never reached).
+- Learned: training instability visible in diagnostics — approx_kl 1.8–6.0 (healthy <0.05), clip_fraction ~0.45, std collapsed to 0.019; seeds 0/2 dip to ~−550 mid-training. Eval ≠ training score; per-episode returns explain the ± spread.
+- Next: compare lr 3e-4; plot_curves.py → figs/ppo_pendulum_curves.png; push.
+- lr 3e-4 vs 1e-3 (one change): slower early (−400 at ~75k vs ~40k) but no mid-training collapses. Eval: −180/−181/−251 vs −300/−271/−387. Seeds 0,1 solved (< −200); seed 2 fails 1/20 starts (−1500). Most starts now need 1 swing (~−135). Smaller lr = smaller updates = stable. figs/ppo_pendulum_curves.png.
